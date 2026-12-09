@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account · iLottery Demo</title>
+  <link rel="stylesheet" href="../base-components/tokens.css">
+  <link rel="stylesheet" href="../base-components/buttons.css">
+  <link rel="stylesheet" href="../base-components/display.css">
+  <link rel="stylesheet" href="../base-components/navigation.css">
+  <link rel="stylesheet" href="../base-components/feedback.css">
+  <link rel="stylesheet" href="./wallet-demo.css">
+  <link rel="stylesheet" href="./account-demo.css">
+  <script src="../base-components/buttons.js" defer></script>
+  <script src="../base-components/feedback.js" defer></script>
+  <script src="./wallet-demo-state.js" defer></script>
+  <script src="./account-demo-shell.js" defer></script>
+  <script src="./account-demo.js" defer></script>
+</head>
+<body data-account-page="overview">
+  <header class="wallet-header" id="account-header"></header>
+
+  <div class="wallet-shell account-shell account-layout">
+    <nav class="lt-account-nav wallet-card account-navigation" id="account-navigation" aria-label="My account"></nav>
+
+    <main class="account-main" id="overview" tabindex="-1">
+      <header class="account-intro">
+        <h1>My account</h1>
+        <p>Welcome back, Anishta.</p>
+      </header>
+
+      <div class="account-hero">
+        <section class="wallet-balance account-wallet" aria-labelledby="account-wallet-title">
+          <div class="account-wallet__body">
+            <div class="account-wallet__heading">
+              <div>
+                <h2 id="account-wallet-title">Available balance</h2>
+                <p class="wallet-balance__amount" id="account-available">Rs 1,250.00</p>
+              </div>
+              <span class="wallet-balance__icon"><img src="../icons/wallet.svg" width="24" height="24" alt=""></span>
+            </div>
+            <div class="account-wallet__actions">
+              <a class="lt-button lt-button--solid lt-button--medium account-wallet__deposit" href="./wallet-demo.html?flow=deposit">
+                <img class="lt-button__icon lt-button__icon--leading" src="../icons/deposit.svg" width="16" height="16" alt="">
+                <span class="lt-button__label">Deposit</span>
+              </a>
+              <a class="lt-button lt-button--outline lt-button--medium account-wallet__withdraw" href="./wallet-demo.html?flow=withdraw">
+                <img class="lt-button__icon lt-button__icon--leading" src="../icons/withdraw.svg" width="16" height="16" alt="">
+                <span class="lt-button__label">Withdraw</span>
+              </a>
+            </div>
+          </div>
+          <dl class="wallet-balance__breakdown">
+            <div><dt>Pending withdrawals</dt><dd id="account-pending">Rs 800.00</dd></div>
+            <div><dt>Play-only bonus</dt><dd id="account-bonus">Rs 65.00</dd></div>
+          </dl>
+        </section>
+
+        <section class="wallet-card account-draw" aria-labelledby="draw-title">
+          <img class="account-draw__art" src="../icons/lottery-ticket.svg" width="136" height="136" alt="">
+          <div class="account-draw__header">
+            <span class="wallet-icon-tile"><img src="../icons/calendar.svg" width="20" height="20" alt=""></span>
+            <h2 id="draw-title">Next draw</h2>
+          </div>
+          <div>
+            <p class="account-draw__game">Loto &amp; Loto Plus</p>
+            <time class="account-draw__date" datetime="2026-12-12T19:00:00+04:00">Sat, 12 Dec<span>19:00 MUT</span></time>
+          </div>
+          <a class="account-inline-link" href="#tickets">View my tickets <img src="../icons/arrow-right.svg" width="16" height="16" alt=""></a>
+        </section>
+      </div>
+
+      <div class="account-details">
+        <section class="wallet-card account-panel" id="tickets" tabindex="-1" aria-labelledby="tickets-title">
+          <header class="account-panel__header">
+            <h2 id="tickets-title">My tickets</h2>
+            <span class="lt-tag lt-tag--primary" id="open-tickets-count"></span>
+          </header>
+          <ul class="account-list" id="account-tickets"></ul>
+        </section>
+        <section class="wallet-card account-panel" id="transactions" tabindex="-1" aria-labelledby="transactions-title">
+          <header class="account-panel__header">
+            <h2 id="transactions-title">Recent transactions</h2>
+            <a class="account-inline-link" href="./transactions-demo.html">View all <img src="../icons/arrow-right.svg" width="16" height="16" alt=""></a>
+          </header>
+          <ul class="account-list" id="account-transactions"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="account-dialog-slot"></div>
+</body>
+</html>

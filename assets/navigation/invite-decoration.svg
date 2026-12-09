@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="56" viewBox="0 0 276 56">
+  <defs>
+    <filter id="triangle-blur" x="-84.0852" y="-115.546" width="207.95" height="217.514" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="circle-blur" x="134" y="-28" width="272" height="272" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="50"/>
+    </filter>
+  </defs>
+  <path d="M-32.0853 -63.5458L71.8652 5.72141L20.0514 49.9681Z" fill="#2269E0" filter="url(#triangle-blur)"/>
+  <circle cx="270" cy="108" r="36" fill="#2269E0" filter="url(#circle-blur)"/>
+</svg>

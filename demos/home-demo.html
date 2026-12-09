@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iLottery · Home Demo</title>
+  <link rel="stylesheet" href="../base-components/tokens.css">
+  <link rel="stylesheet" href="../base-components/buttons.css">
+  <link rel="stylesheet" href="../base-components/forms.css">
+  <link rel="stylesheet" href="../base-components/navigation.css">
+  <link rel="stylesheet" href="../base-components/feedback.css">
+  <link rel="stylesheet" href="../base-components/display.css">
+  <link rel="stylesheet" href="../business-components/hero/hero.css">
+  <link rel="stylesheet" href="../business-components/game-shelf/game-shelf.css">
+  <link rel="stylesheet" href="../business-components/number-ball/number-ball.css">
+  <link rel="stylesheet" href="../business-components/draw-results/draw-results.css">
+  <link rel="stylesheet" href="../business-components/guidance/guidance.css">
+  <link rel="stylesheet" href="../business-components/impact/impact.css">
+  <link rel="stylesheet" href="./home-demo.css">
+  <script src="../base-components/buttons.js" defer></script>
+  <script src="../base-components/forms.js" defer></script>
+  <script src="../base-components/feedback.js" defer></script>
+  <script src="../base-components/display.js" defer></script>
+  <script src="../business-components/hero/hero.js" defer></script>
+  <script src="../business-components/game-shelf/game-shelf.js" defer></script>
+  <script src="../business-components/draw-results/draw-results.js" defer></script>
+  <script src="./draw-results-demo-data.js" defer></script>
+  <script src="./home-demo.js" defer></script>
+</head>
+<body id="top" class="home-demo">
+  <a class="home-skip" href="#main">Skip to content</a>
+  <header class="lt-system-nav lt-system-nav--top home-header">
+    <div class="lt-system-nav__inner home-container">
+      <a class="lt-system-nav__logo" href="#top" aria-label="iLottery home">
+        <img src="../assets/navigation/lotto-wordmark.svg" width="97" height="30" alt="">
+      </a>
+      <nav class="lt-system-nav__links" aria-label="Main navigation">
+        <a class="lt-nav-item" href="#draw-games">Draw games</a>
+        <a class="lt-nav-item" href="#instant-tickets">Instant tickets</a>
+        <a class="lt-nav-item" href="#latest-results">Results</a>
+        <a class="lt-nav-item" href="#our-impact">Our impact</a>
+      </nav>
+      <a class="lt-button lt-button--outline lt-button--medium lt-button--pill home-header__account" href="./account-demo.html">
+        <img class="lt-button__icon" src="../icons/profile.svg" width="16" height="16" alt="">
+        <span class="lt-button__label">My account</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 class="lt-visually-hidden">iLottery home</h1>
+    <section class="lt-home-hero home-hero" aria-label="Featured on iLottery" aria-roledescription="carousel" data-lt-carousel data-lt-home-hero data-autoplay-ms="8000">
+      <div class="lt-home-hero__slide" data-carousel-slide>
+        <picture class="lt-home-hero__art">
+          <source media="(width < 768px)" srcset="./home-assets/hero.webp" width="960" height="540">
+          <img src="../assets/hero/celebration.png" width="1672" height="941" alt="" fetchpriority="high">
+        </picture>
+        <h2 class="lt-home-hero__heading">A little play.<br>A world of possibilities.</h2>
+        <a class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-home-hero__cta" href="#draw-games"><span class="lt-button__label">Explore draw games</span></a>
+      </div>
+      <div class="lt-home-hero__slide" data-carousel-slide hidden>
+        <div class="lt-home-hero__art home-hero__art--instant" aria-hidden="true">
+          <div class="home-hero__ticket-art">
+            <img src="./home-assets/stroke-of-luck.webp" width="460" height="258" alt="">
+            <img src="./home-assets/flipping-fortunes.webp" width="460" height="258" alt="">
+            <img src="./home-assets/turbo-twist.webp" width="460" height="258" alt="">
+            <img src="./home-assets/vip-bonus.webp" width="460" height="258" alt="">
+          </div>
+        </div>
+        <h2 class="lt-home-hero__heading">Find your next<br>instant ticket.</h2>
+        <a class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-home-hero__cta" href="#instant-tickets"><span class="lt-button__label">Browse instant tickets</span></a>
+      </div>
+      <div class="lt-home-hero__slide" data-carousel-slide hidden>
+        <picture class="lt-home-hero__art"><img src="../assets/hero/game-artwork.png" width="1831" height="859" alt=""></picture>
+        <h2 class="lt-home-hero__heading">The results are in.</h2>
+        <a class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-home-hero__cta" href="#latest-results"><span class="lt-button__label">See latest results</span></a>
+      </div>
+      <picture class="lt-home-hero__arc">
+        <source media="(min-width: 1440px)" srcset="../assets/hero/curve-1440.svg" width="1440" height="138">
+        <source media="(min-width: 1024px)" srcset="../assets/hero/curve-1024.svg" width="1024" height="114">
+        <source media="(min-width: 768px)" srcset="../assets/hero/curve-768.svg" width="768" height="96">
+        <img src="../assets/hero/curve-375.svg" width="375" height="74" alt="">
+      </picture>
+      <div class="lt-home-hero__navigation" data-carousel-controls hidden>
+        <div class="lt-home-hero__controls">
+          <button type="button" class="lt-button lt-button--icon lt-button--plain lt-button--circle" aria-label="Previous slide" data-slide-step="-1">
+            <img src="../assets/hero/previous.svg" width="44" height="44" alt="">
+          </button>
+          <button type="button" class="lt-button lt-button--icon lt-button--plain lt-button--circle" aria-label="Next slide" data-slide-step="1">
+            <img src="../assets/hero/next.svg" width="44" height="44" alt="">
+          </button>
+          <button type="button" class="lt-button lt-button--icon lt-button--plain lt-button--circle" aria-label="Pause autoplay" data-hero-autoplay hidden>
+            <img src="../assets/hero/pause.svg" width="44" height="44" alt="">
+          </button>
+        </div>
+        <div class="lt-home-hero__indicators" aria-label="Choose a slide">
+          <button type="button" class="lt-carousel__dot" data-slide-to="1" aria-label="Draw games" aria-current="true"></button>
+          <button type="button" class="lt-carousel__dot" data-slide-to="2" aria-label="Instant tickets"></button>
+          <button type="button" class="lt-carousel__dot" data-slide-to="3" aria-label="Latest results"></button>
+        </div>
+      </div>
+      <p class="lt-carousel__status" role="status" data-carousel-status lang="zh-CN"></p>
+    </section>
+
+    <div class="home-container home-sections">
+      <section class="lt-game-shelf lt-game-shelf--draw-grid home-draw" id="draw-games" aria-labelledby="draw-heading">
+        <header class="lt-game-shelf__header">
+          <h2 class="lt-game-shelf__heading" id="draw-heading">Draw games</h2>
+        </header>
+        <div class="lt-game-shelf__grid" id="draw-grid"></div>
+      </section>
+
+      <section class="lt-draw-summary home-results" id="latest-results" data-draw-summary aria-labelledby="latest-results-title">
+        <header class="lt-draw-summary__overview">
+          <h2 class="lt-draw-summary__title" id="latest-results-title">Latest results</h2>
+          <time data-summary-date hidden></time>
+        </header>
+        <div class="lt-draw-summary__divider lt-draw-summary__divider--first" aria-hidden="true"></div>
+        <div class="lt-draw-summary__game">
+          <fieldset class="lt-tablist lt-tablist--pill lt-draw-summary__choices" aria-label="Latest results by game">
+            <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="summary-game" value="loto" data-summary-choice checked>Loto</label>
+            <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="summary-game" value="loto-plus" data-summary-choice>Loto Plus</label>
+            <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="summary-game" value="loto-vert" data-summary-choice>Loto Vert</label>
+            <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="summary-game" value="hot-picks" data-summary-choice>Hot Picks</label>
+          </fieldset>
+          <div class="lt-draw-summary__meta" aria-live="polite">
+            <div class="lt-draw-summary__logo"><img src="../assets/draw-results/loto-results.svg" data-summary-logo alt="Loto"></div>
+            <div class="lt-draw-summary__record"><p data-summary-id></p><time data-summary-record-date></time></div>
+          </div>
+        </div>
+        <ul class="lt-number-balls lt-draw-summary__numbers" data-summary-numbers aria-label="Winning numbers" role="list"></ul>
+        <div class="lt-draw-summary__divider lt-draw-summary__divider--last" aria-hidden="true"></div>
+        <div class="lt-draw-summary__actions">
+          <a data-summary-check hidden></a>
+          <a class="lt-button lt-button--solid lt-button--medium lt-button--pill" href="./draw-results-demo.html#latest-draw" data-summary-details><span class="lt-button__label">View draw details</span></a>
+          <a class="lt-button lt-button--link lt-button--small" href="./draw-results-demo.html#past-draws"><span class="lt-button__label">Browse past draws</span></a>
+        </div>
+      </section>
+
+      <section class="lt-game-shelf lt-game-shelf--results home-instants" id="instant-tickets" aria-labelledby="instant-heading">
+        <header class="lt-game-shelf__header">
+          <h2 class="lt-game-shelf__heading" id="instant-heading">Instant tickets</h2>
+          <div class="lt-game-shelf__results-label home-catalog-count">
+            <p data-shelf-count="{count} tickets" role="status" aria-atomic="true"></p>
+            <button type="button" class="lt-button lt-button--link lt-button--small lt-game-shelf__clear" data-shelf-clear="Reset filters" hidden><span class="lt-button__label">Reset filters</span></button>
+          </div>
+        </header>
+        <div class="home-catalog-tools">
+          <div class="lt-game-shelf__filters" role="group" aria-label="Ticket price">
+            <button type="button" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__filter" data-ticket-band="all" aria-pressed="true"><span class="lt-button__label">All Tickets</span></button>
+            <button type="button" class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-game-shelf__filter" data-ticket-band="lower" aria-pressed="false"><span class="lt-button__label">Up to Rs 50</span></button>
+            <button type="button" class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-game-shelf__filter" data-ticket-band="upper" aria-pressed="false"><span class="lt-button__label">Over Rs 50</span></button>
+          </div>
+          <div class="home-catalog-inputs">
+            <div class="lt-field home-search">
+              <div class="lt-field__control" data-lt-search>
+                <img class="lt-field__icon" src="../icons/search.svg" width="20" height="20" alt="">
+                <input class="lt-field__input" id="ticket-search" type="search" placeholder="Search tickets" aria-label="Search tickets">
+                <button class="lt-field__tool" type="button" data-clear hidden aria-label="Clear search"><img class="lt-field__icon" src="../icons/close.svg" width="18" height="18" alt=""></button>
+              </div>
+            </div>
+            <div class="lt-field home-sort" data-lt-select data-searchable="false">
+              <label class="lt-visually-hidden" for="ticket-sort">Sort tickets</label>
+              <select id="ticket-sort" data-shelf-sort>
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="lt-game-shelf__grid" id="ticket-grid" data-shelf-results></div>
+        <p class="home-empty" data-shelf-empty hidden>No tickets match your search and price filter.</p>
+        <button type="button" class="lt-button lt-button--outline lt-button--medium lt-button--pill home-more" id="more-tickets" aria-controls="ticket-grid" hidden>
+          <span class="lt-button__label">Show more tickets</span>
+          <img class="lt-button__icon" src="../icons/chevron-down.svg" width="16" height="16" alt="">
+        </button>
+      </section>
+
+      <section class="lt-game-promo" aria-labelledby="game-promo-title">
+        <picture class="lt-game-promo__pattern">
+          <source media="(min-width: 1440px)" srcset="../assets/guidance/promo-pattern-1440.svg" width="432" height="406">
+          <source media="(min-width: 1024px)" srcset="../assets/guidance/promo-pattern-1024.svg" width="362" height="340">
+          <source media="(min-width: 768px)" srcset="../assets/guidance/promo-pattern-768.svg" width="285" height="268">
+          <img src="../assets/guidance/promo-pattern-375.svg" width="220" height="207" alt="" loading="lazy">
+        </picture>
+        <div class="lt-game-promo__inner">
+          <div class="lt-game-promo__copy">
+            <span class="lt-game-promo__mark"><img src="../assets/guidance/hotpicks.svg" width="80" height="71" alt="" loading="lazy"></span>
+            <h2 id="game-promo-title">Try something new with Hot Picks.</h2>
+          </div>
+          <button class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-game-promo__action" type="button" data-game="hot-picks">
+            <span class="lt-button__label">View game</span>
+            <img src="../assets/guidance/promo-arrow.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+      </section>
+
+      <section class="lt-impact" id="our-impact" aria-labelledby="impact-title">
+        <div class="lt-impact__story">
+          <h2 id="impact-title">Turning games into greater good</h2>
+          <p>Explore how lottery funding can support sport and community projects across Mauritius.</p>
+          <button class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-impact__cta" type="button" data-lt-open-dialog="impact-dialog">
+            <span class="lt-button__label">Explore our impact</span>
+            <picture><source media="(min-width: 768px)" srcset="../assets/impact/cta-arrow-wide.svg" width="24" height="24"><img src="../assets/impact/cta-arrow-compact.svg" width="20" height="20" alt=""></picture>
+          </button>
+        </div>
+        <article class="lt-impact__media" aria-label="Supporting sport">
+          <img class="lt-impact__photo" src="../assets/impact/sport-overlay.png" width="1536" height="1024" alt="Young football players on the pitch" loading="lazy">
+          <div class="lt-impact__figure">
+            <picture class="lt-impact__badge"><source media="(min-width: 768px)" srcset="../assets/impact/growth-wide.svg" width="40" height="40"><img src="../assets/impact/growth-compact.svg" width="24" height="24" alt=""></picture>
+            <div class="lt-impact__figure-copy">
+              <p class="lt-impact__amount">Rs 2,870M</p>
+              <p class="lt-impact__subject">Supporting sport</p>
+              <p class="lt-impact__period">Sample 2024 turnover</p>
+            </div>
+            <button class="lt-button lt-button--icon lt-button--plain lt-button--circle lt-impact__details" type="button" aria-label="Supporting sport details" data-lt-open-dialog="impact-dialog">
+              <picture><source media="(min-width: 768px)" srcset="../assets/impact/details-arrow-wide.svg" width="24" height="24"><img src="../assets/impact/details-arrow-compact.svg" width="16" height="16" alt=""></picture>
+            </button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <div class="home-container home-footer__inner">
+      <p>iLottery demo · Sample games and results</p>
+      <nav class="lt-button-group" aria-label="Demo navigation">
+        <a class="lt-button lt-button--link lt-button--small" href="./index.html"><span class="lt-button__label">All demos</span></a>
+        <a class="lt-button lt-button--link lt-button--small" href="#top"><span class="lt-button__label">Back to top</span><img class="lt-button__icon" src="../icons/chevron-up.svg" width="16" height="16" alt=""></a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="lt-feedback-dialog lt-modal" id="game-dialog" aria-labelledby="game-title" aria-describedby="game-note">
+    <form method="dialog" class="lt-modal__layout">
+      <header class="lt-modal__header">
+        <img class="lt-feedback-icon lt-feedback-icon--info" src="../icons/lottery-ticket.svg" width="24" height="24" alt="">
+        <h2 class="lt-modal__title" id="game-title"></h2>
+      </header>
+      <dl class="home-game-facts" id="game-facts"></dl>
+      <p class="lt-feedback-description" id="game-note">This is a demo game with sample data.</p>
+      <footer class="lt-feedback-actions">
+        <a class="lt-button lt-button--outline lt-button--medium" data-game-results hidden><span class="lt-button__label">Draw results</span></a>
+        <button class="lt-button lt-button--solid lt-button--medium" type="submit" autofocus><span class="lt-button__label">Done</span></button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog class="lt-feedback-dialog lt-modal" id="impact-dialog" aria-labelledby="impact-dialog-title" aria-describedby="impact-dialog-copy">
+    <form method="dialog" class="lt-modal__layout">
+      <header class="lt-modal__header">
+        <img class="lt-feedback-icon lt-feedback-icon--info" src="../icons/trophy.svg" width="24" height="24" alt="">
+        <h2 class="lt-modal__title" id="impact-dialog-title">Supporting sport</h2>
+      </header>
+      <p class="lt-feedback-description" id="impact-dialog-copy">This example shows how a community sport story can appear alongside sample lottery turnover for 2024.</p>
+      <footer class="lt-feedback-actions">
+        <button class="lt-button lt-button--solid lt-button--medium" type="submit" autofocus><span class="lt-button__label">Done</span></button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

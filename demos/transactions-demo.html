@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions · iLottery Demo</title>
+  <link rel="stylesheet" href="../base-components/tokens.css">
+  <link rel="stylesheet" href="../base-components/buttons.css">
+  <link rel="stylesheet" href="../base-components/display.css">
+  <link rel="stylesheet" href="../base-components/navigation.css">
+  <link rel="stylesheet" href="../base-components/forms.css">
+  <link rel="stylesheet" href="../base-components/feedback.css">
+  <link rel="stylesheet" href="./wallet-demo.css">
+  <link rel="stylesheet" href="./account-demo.css">
+  <link rel="stylesheet" href="./transactions-demo.css">
+  <script src="../base-components/buttons.js" defer></script>
+  <script src="../base-components/forms.js" defer></script>
+  <script src="../base-components/feedback.js" defer></script>
+  <script src="./wallet-demo-state.js" defer></script>
+  <script src="./account-demo-shell.js" defer></script>
+  <script src="./transactions-demo.js" defer></script>
+</head>
+<body data-account-page="transactions">
+  <header class="wallet-header" id="account-header"></header>
+
+  <div class="wallet-shell account-shell account-layout">
+    <nav class="lt-account-nav wallet-card account-navigation" id="account-navigation" aria-label="My account"></nav>
+
+    <main class="account-main">
+      <header class="account-intro transactions-intro">
+        <a class="account-inline-link" href="./account-demo.html"><img src="../icons/chevron-left.svg" width="16" height="16" alt=""> My account</a>
+        <h1>Transactions</h1>
+        <p>Amounts in MUR · Times in Mauritius local time</p>
+      </header>
+
+      <section class="wallet-card transactions-card" aria-label="Transaction history">
+        <form class="transactions-filters" id="transactions-filters">
+          <fieldset class="transactions-types" id="transactions-types">
+            <legend>Type</legend>
+            <div class="transactions-types__options">
+              <label><input type="radio" name="type" value="all" checked><span>All types</span></label>
+              <label><input type="radio" name="type" value="deposit"><span>Deposits</span></label>
+              <label><input type="radio" name="type" value="withdraw"><span>Withdrawals</span></label>
+            </div>
+          </fieldset>
+          <div class="lt-field transactions-status" data-lt-select data-searchable="false">
+            <label class="lt-field__label" for="transaction-status">Status</label>
+            <select id="transaction-status" name="status">
+              <option value="all">All statuses</option>
+              <option value="completed">Completed</option>
+              <option value="pending">Processing</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+          <button class="lt-button lt-button--text lt-button--medium wallet-fit-button" id="transactions-clear" type="button" hidden>
+            <span class="lt-button__label">Clear filters</span>
+          </button>
+        </form>
+
+        <div class="transactions-results">
+          <p id="transactions-count" role="status" aria-atomic="true"></p>
+        </div>
+        <table class="transactions-table" id="transactions-table" role="table" aria-label="Transactions, newest first">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Transaction</th>
+              <th scope="col" role="columnheader">Date</th>
+              <th scope="col" role="columnheader">Status</th>
+              <th scope="col" role="columnheader" class="transactions-table__amount">Amount</th>
+              <th scope="col" role="columnheader" class="transactions-table__action"><span class="lt-visually-hidden">Details</span></th>
+            </tr>
+          </thead>
+          <tbody id="transactions-rows" role="rowgroup"></tbody>
+        </table>
+        <div class="transactions-empty" id="transactions-empty" hidden>
+          <span class="wallet-icon-tile"><img src="../icons/filter.svg" width="20" height="20" alt=""></span>
+          <h2>No matching transactions</h2>
+          <p class="wallet-muted">Change the type or status to see more results.</p>
+          <button class="lt-button lt-button--outline lt-button--medium wallet-fit-button" id="transactions-empty-clear" type="button">
+            <span class="lt-button__label">Clear filters</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="account-dialog-slot"></div>
+  <dialog class="lt-feedback-dialog lt-drawer lt-drawer--right transactions-drawer" id="receipt-dialog" aria-labelledby="receipt-title">
+    <form class="lt-drawer__layout" method="dialog">
+      <header class="lt-drawer__header">
+        <div class="lt-drawer__title-row">
+          <h2 class="lt-drawer__title" id="receipt-title">Transaction details</h2>
+          <button class="lt-button lt-button--icon lt-button--plain" type="submit" aria-label="Close transaction details" autofocus>
+            <img class="lt-button__icon" src="../icons/close.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+      </header>
+      <div class="lt-drawer__body" id="receipt-body"></div>
+    </form>
+  </dialog>
+</body>
+</html>

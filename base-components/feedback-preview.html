@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iLottery 反馈组件</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./buttons.css">
+  <link rel="stylesheet" href="./forms.css">
+  <link rel="stylesheet" href="./feedback.css">
+  <link rel="stylesheet" href="../preview.css">
+  <script src="./buttons.js" defer></script>
+  <script src="./forms.js" defer></script>
+  <script src="./feedback.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--lt-color-text-primary); background: var(--lt-color-surface-page); font: var(--lt-font-body-default); }
+    main { max-inline-size: 90rem; margin-inline: auto; padding: var(--lt-space-24); }
+    h1 { margin: 0 0 var(--lt-space-16); font: var(--lt-font-heading-h4); }
+    h2 { margin: 0 0 var(--lt-space-16); font: var(--lt-font-heading-h6); }
+    h3 { margin: 0; font: var(--lt-font-body-small-emphasis); }
+    nav, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lt-space-08) var(--lt-space-12); }
+    nav a { color: var(--lt-color-action-primary-default); font: var(--lt-font-body-small); }
+    main section { margin-block-start: var(--lt-space-40); }
+    .surface { padding: var(--lt-space-16); border: 1px solid var(--lt-color-border-muted); border-radius: var(--lt-radius-08); background: var(--lt-color-surface-default); }
+    .specimens { display: grid; gap: var(--lt-space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+    .specimens > * { min-inline-size: 0; }
+    .controls { margin-block-end: var(--lt-space-16); }
+    .controls .lt-choice { inline-size: auto; }
+    .result { display: block; margin-block-start: var(--lt-space-12); color: var(--lt-color-text-secondary); font: var(--lt-font-body-small); overflow-wrap: anywhere; }
+    .notice-stages { grid-template-columns: repeat(auto-fit, minmax(min(100%, 580px), 1fr)); }
+    .notice-stage {
+      margin-block-start: var(--lt-space-08);
+      min-block-size: 214px;
+      border-radius: var(--lt-radius-08);
+    }
+    .notice-stage .lt-notice-region { position: relative; z-index: auto; inset: auto; padding: var(--lt-space-24); }
+    .notice-stage .lt-notice-region--center { padding-inline: var(--lt-space-16); }
+    .badge-table { border-collapse: collapse; inline-size: 100%; font: var(--lt-font-body-small); text-align: start; }
+    .badge-table :is(td, th) { padding: var(--lt-space-08); text-align: start; }
+    .badge-table td { border-block-start: 1px solid var(--lt-color-border-muted); }
+    .badge-uses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lt-space-24); margin-block-start: var(--lt-space-12); }
+    .dialog-launch { display: grid; justify-items: start; }
+    .dialog-launch .controls { margin-block-end: 0; }
+    .drawer-options { margin-block-start: var(--lt-space-12); }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="preview-back" href="../index.html"><img src="../icons/chevron-left.svg" width="16" height="16" alt="">检查首页</a>
+    <h1>反馈</h1>
+    <nav aria-label="反馈组件">
+      <a href="#notices">通知提醒</a><a href="#badges">徽标</a>
+      <a href="#modals">对话框</a><a href="#drawers">抽屉</a>
+    </nav>
+    <section id="notices" aria-labelledby="notices-heading">
+      <h2 id="notices-heading">通知提醒</h2>
+      <div class="controls" id="notice-controls">
+        <button type="button" class="lt-button lt-button--solid lt-button--medium" data-lt-show-notice="live-notice-center" aria-controls="live-notice-center"><span class="lt-button__label">试用顶部居中</span></button>
+        <button type="button" class="lt-button lt-button--outline lt-button--medium" data-lt-show-notice="live-notice-right" aria-controls="live-notice-right"><span class="lt-button__label">试用右上角</span></button>
+      </div>
+      <div id="notice-stages" class="specimens notice-stages"></div>
+      <output id="notice-result" class="result" role="status"></output>
+    </section>
+    <section id="badges" aria-labelledby="badges-heading">
+      <h2 id="badges-heading">徽标</h2>
+      <div class="specimens">
+        <div class="surface">
+          <table class="badge-table" aria-label="徽标类型与语义">
+            <thead><tr><th scope="col">语义</th><th scope="col">数字</th><th scope="col">圆点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">主色</th><td><span class="lt-badge" role="img" aria-label="8 条未读">8</span></td><td><span class="lt-badge lt-badge--dot" role="img" aria-label="有新内容"></span></td></tr>
+              <tr><th scope="row">危险</th><td><span class="lt-badge lt-badge--danger" role="img" aria-label="8 条未读">8</span></td><td><span class="lt-badge lt-badge--dot lt-badge--danger" role="img" aria-label="有新内容"></span></td></tr>
+              <tr><th scope="row">中性</th><td><span class="lt-badge lt-badge--neutral" role="img" aria-label="8 条未读">8</span></td><td><span class="lt-badge lt-badge--dot lt-badge--neutral" role="img" aria-label="有新内容"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="surface">
+          <h3>图标和标题旁的徽标</h3>
+          <div class="badge-uses">
+            <span class="lt-badge-anchor" role="img" aria-label="通知，8 条未读">
+              <img class="lt-badge-anchor__icon" src="../icons/bell.svg" width="24" height="24" alt="">
+              <span class="lt-badge lt-badge--danger" aria-hidden="true">8</span>
+            </span>
+            <span class="lt-badge-anchor" role="img" aria-label="有新消息">
+              <img class="lt-badge-anchor__icon" src="../icons/message.svg" width="24" height="24" alt="">
+              <span class="lt-badge lt-badge--dot lt-badge--danger" aria-hidden="true"></span>
+            </span>
+            <span class="lt-badge-label">Notifications <span class="lt-badge lt-badge--danger" role="img" aria-label="8 条未读">8</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="modals" aria-labelledby="modals-heading">
+      <h2 id="modals-heading">对话框</h2>
+      <div class="surface dialog-launch">
+        <button type="button" class="lt-button lt-button--solid lt-button--medium" data-lt-open-dialog="confirm-dialog" aria-haspopup="dialog"><span class="lt-button__label">打开确认对话框</span></button>
+        <output id="modal-result" class="result" role="status"></output>
+      </div>
+    </section>
+    <section id="drawers" aria-labelledby="drawers-heading">
+      <h2 id="drawers-heading">抽屉</h2>
+      <div class="surface dialog-launch">
+        <div class="controls" id="drawer-triggers"></div>
+        <div class="controls drawer-options" id="drawer-options" aria-label="抽屉可选内容"></div>
+        <output id="drawer-result" class="result" role="status"></output>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lt-feedback-dialog lt-modal" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+    <form class="lt-modal__layout" method="dialog" lang="en">
+      <header class="lt-modal__header">
+        <img class="lt-feedback-icon lt-feedback-icon--warning" src="../icons/warning.svg" width="24" height="24" alt="">
+        <h2 class="lt-modal__title" id="confirm-title">Confirm submission</h2>
+      </header>
+      <p class="lt-feedback-description" id="confirm-detail">Check the information before submitting. You can return to make changes.</p>
+      <footer class="lt-feedback-actions">
+        <button class="lt-button lt-button--outline lt-feedback-action--compact" type="submit" value="cancel" autofocus><span class="lt-button__label">Cancel</span></button>
+        <button class="lt-button lt-button--solid lt-feedback-action--confirm" type="submit" value="confirm"><span class="lt-button__label">Confirm</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    const placements = { center: "居中", left: "左侧", right: "右侧" };
+    const icon = (name, width, classes) => `<img class="${classes}" src="../icons/${name}.svg" width="${width}" height="${width}" alt="">`;
+    const closeIcon = icon("close", 20, "lt-button__icon");
+    const noticeText = "Online services will be unavailable tonight from 10:00 PM to 10:30 PM.";
+    const closeClass = "lt-button lt-button--icon lt-button--plain";
+    const toggle = (group, key, name) => `<label class="lt-choice lt-choice--checkbox">
+      <input type="checkbox" data-${group}-option="${key}" checked>
+      <span class="lt-choice__mark" aria-hidden="true"><img data-mark="check" src="../icons/check.svg" width="14" height="14" alt=""></span>
+      <span>${name}</span></label>`;
+
+    function noticeMarkup(placement, live) {
+      const slot = placement === "center" ? " lt-notice-region--center" : "";
+      return `<div class="lt-notice-region${slot}">
+        <article class="lt-notice" ${live ? `id="live-notice-${placement}" hidden` : ""} lang="en">
+          <header class="lt-notice__header">
+            ${icon("info", 20, "lt-feedback-icon lt-feedback-icon--info")}
+            <h3 class="lt-notice__title">Maintenance scheduled</h3>
+            <button type="button" class="${closeClass}" aria-label="Dismiss notification" data-lt-dismiss-notice>${closeIcon}</button>
+          </header>
+          <p class="lt-feedback-description">${noticeText}</p>
+          <footer class="lt-feedback-actions" data-notice-actions>
+            <button type="button" class="lt-button lt-button--link lt-feedback-action--compact" data-notice-details><span class="lt-button__label">View details</span></button>
+          </footer>
+        </article>
+      </div>`;
+    }
+
+    document.getElementById("notice-stages").innerHTML = [["center", "顶部居中 · 最大宽 560 px"], ["right", "右上角 · 最大宽 384 px"]]
+      .map(([placement, title]) => `<div class="surface"><h3>${title}</h3><div class="notice-stage lt-feedback-soft-mask">${noticeMarkup(placement, false)}</div></div>`).join("");
+    document.body.insertAdjacentHTML("beforeend", noticeMarkup("center", true) + noticeMarkup("right", true));
+    document.getElementById("notice-controls").insertAdjacentHTML("beforeend",
+      toggle("notice", "actions", "显示操作") + toggle("notice", "close", "显示关闭按钮"));
+
+    function choiceMarkup(placement, key, title, choices) {
+      const id = `drawer-${placement}-${key}`;
+      return `<div class="lt-field" data-lt-select>
+        <label class="lt-field__label" for="${id}">${title}</label>
+        <select id="${id}" name="${key}">${choices.map(value => `<option>${value}</option>`).join("")}</select>
+      </div>`;
+    }
+
+    function drawerMarkup(placement) {
+      const id = `drawer-${placement}`;
+      return `<dialog class="lt-feedback-dialog lt-drawer lt-drawer--${placement}" id="${id}" aria-labelledby="${id}-title" aria-describedby="${id}-detail">
+        <form method="dialog" class="lt-drawer__layout" lang="en">
+          <header class="lt-drawer__header">
+            <div class="lt-drawer__title-row">
+              <h2 class="lt-drawer__title" id="${id}-title">Filter results</h2>
+              <button type="submit" class="${closeClass}" aria-label="Close filters" value="close" formnovalidate autofocus data-drawer-close>${closeIcon}</button>
+            </div>
+            <p class="lt-feedback-description" id="${id}-detail" data-drawer-description>Choose a draw period and ticket status.</p>
+          </header>
+          <div class="lt-drawer__body">
+            ${choiceMarkup(placement, "period", "Draw period", ["Last 7 days", "Last 30 days"])}
+            ${choiceMarkup(placement, "status", "Ticket status", ["All statuses", "Open", "Closed"])}
+          </div>
+          <footer class="lt-feedback-actions lt-drawer__footer">
+            <button type="submit" class="lt-button lt-button--outline lt-feedback-action--compact" value="cancel" formnovalidate><span class="lt-button__label">Cancel</span></button>
+            <button type="submit" class="lt-button lt-button--solid" value="apply"><span class="lt-button__label">Apply filters</span></button>
+          </footer>
+        </form>
+      </dialog>`;
+    }
+
+    document.getElementById("drawer-triggers").innerHTML = Object.entries(placements).map(([key, label]) =>
+      `<button class="lt-button lt-button--outline" type="button" aria-haspopup="dialog" data-lt-open-dialog="drawer-${key}"><span class="lt-button__label">${label}抽屉</span></button>`).join("");
+    document.getElementById("drawer-options").innerHTML = toggle("drawer", "description", "显示说明") +
+      toggle("drawer", "close", "显示关闭按钮") + toggle("drawer", "footer", "显示底部操作");
+    document.body.insertAdjacentHTML("beforeend", Object.keys(placements).map(drawerMarkup).join(""));
+
+    // These controls only change the local specimen.
+    const changeVisibility = (input, selector) => {
+      document.querySelectorAll(selector).forEach(node => { node.hidden = !input.checked; });
+    };
+    document.getElementById("notice-controls").addEventListener("change", ({target}) => {
+      const selector = target.dataset.noticeOption === "actions" ? "[data-notice-actions]" : "[data-lt-dismiss-notice]";
+      changeVisibility(target, selector);
+    });
+    document.getElementById("notice-controls").addEventListener("click", event => {
+      const trigger = event.target.closest("[data-lt-show-notice]");
+      if (!trigger) return;
+      for (const notice of document.querySelectorAll('.lt-notice[id^="live-notice-"]')) {
+        if (notice.id !== trigger.dataset.ltShowNotice) window.ltFeedback.hideNotice(notice);
+      }
+    });
+    document.addEventListener("click", event => {
+      if (event.target.closest("[data-notice-details]")) {
+        document.getElementById("notice-result").textContent = "维护时间为今晚 10:00 至 10:30。";
+      }
+    });
+    const drawerOptions = document.getElementById("drawer-options");
+    const closeOption = drawerOptions.querySelector('[data-drawer-option="close"]');
+    const footerOption = drawerOptions.querySelector('[data-drawer-option="footer"]');
+    drawerOptions.addEventListener("change", ({target}) => {
+      changeVisibility(target, { description: "[data-drawer-description]", close: "[data-drawer-close]", footer: ".lt-drawer__footer" }[target.dataset.drawerOption]);
+      closeOption.disabled = !footerOption.checked;
+      footerOption.disabled = !closeOption.checked;
+    });
+    const confirmation = document.getElementById("confirm-dialog");
+    confirmation.addEventListener("close", () => {
+      document.getElementById("modal-result").textContent = confirmation.returnValue === "confirm" ? "已确认提交。" : "已取消提交。";
+    });
+    for (const drawer of document.querySelectorAll(".lt-drawer")) {
+      drawer.addEventListener("close", () => {
+        const form = drawer.querySelector("form");
+        const output = document.getElementById("drawer-result");
+        if (drawer.returnValue === "apply") {
+          const data = new FormData(form);
+          output.textContent = `已应用筛选 · ${data.get("period")} · ${data.get("status")}`;
+          for (const select of form.querySelectorAll("select")) {
+            const selected = select.selectedIndex;
+            [...select.options].forEach((option, i) => { option.defaultSelected = selected === i; });
+          }
+        } else {
+          form.reset();
+          output.textContent = "已关闭。筛选条件已保留。";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guidance · iLottery</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../base-components/buttons.css">
+  <link rel="stylesheet" href="../../base-components/display.css">
+  <link rel="stylesheet" href="../example-layout.css">
+  <link rel="stylesheet" href="./guidance.css">
+  <script src="../../base-components/buttons.js" defer></script>
+</head>
+<body class="lt-business-example">
+  <header class="lt-example-header">
+    <a href="../../index.html">Component checks</a><h1>Guidance modules</h1>
+    <p><a href="#how-to-play">How to play</a> · <a href="#resource-links">Resource links</a> · <a href="#game-promo">Game promo</a></p>
+  </header>
+  <main class="lt-example-list">
+    <div class="lt-example-inset lt-guidance-examples">
+      <article class="lt-how-to-play" id="how-to-play" aria-labelledby="how-to-play-title">
+        <img class="lt-how-to-play__cover" src="../../assets/hero/celebration.png" width="1672" height="941" alt="">
+        <div class="lt-how-to-play__content">
+          <h2 id="how-to-play-title">New to the game?</h2>
+          <a class="lt-button lt-button--outline lt-button--medium lt-button--pill" href="#link-feedback" data-sample-link><span class="lt-button__label">How to play</span></a>
+        </div>
+      </article>
+
+      <nav class="lt-resource-card" id="resource-links" aria-label="Player resources">
+        <ul>
+          <li><a class="lt-list-item" href="#link-feedback" data-sample-link>
+            <span class="lt-list-item__leading"><img src="../../assets/guidance/security.svg" width="20" height="20" alt=""></span>
+            <span class="lt-list-item__content"><span class="lt-list-item__title">Responsible Play</span></span>
+            <img class="lt-list-item__trailing" src="../../assets/guidance/chevron.svg" width="16" height="16" alt="">
+          </a></li>
+          <li><a class="lt-list-item" href="#link-feedback" data-sample-link>
+            <span class="lt-list-item__leading"><img src="../../assets/guidance/procedures.svg" width="20" height="20" alt=""></span>
+            <span class="lt-list-item__content"><span class="lt-list-item__title">Lotto Online Game Procedures</span></span>
+            <img class="lt-list-item__trailing" src="../../assets/guidance/chevron.svg" width="16" height="16" alt="">
+          </a></li>
+          <li><a class="lt-list-item" href="#link-feedback" data-sample-link>
+            <span class="lt-list-item__leading"><img src="../../assets/guidance/terms.svg" width="20" height="20" alt=""></span>
+            <span class="lt-list-item__content"><span class="lt-list-item__title">Account Terms</span></span>
+            <img class="lt-list-item__trailing" src="../../assets/guidance/chevron.svg" width="16" height="16" alt="">
+          </a></li>
+          <li><a class="lt-list-item" href="#link-feedback" data-sample-link>
+            <span class="lt-list-item__leading"><img src="../../assets/guidance/debit.svg" width="20" height="20" alt=""></span>
+            <span class="lt-list-item__content"><span class="lt-list-item__title">Online Direct Debit Guide</span></span>
+            <img class="lt-list-item__trailing" src="../../assets/guidance/chevron.svg" width="16" height="16" alt="">
+          </a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section class="lt-game-promo" id="game-promo" aria-labelledby="game-promo-title">
+      <picture class="lt-game-promo__pattern">
+        <source media="(min-width: 1440px)" srcset="../../assets/guidance/promo-pattern-1440.svg" width="432" height="406">
+        <source media="(min-width: 1024px)" srcset="../../assets/guidance/promo-pattern-1024.svg" width="362" height="340">
+        <source media="(min-width: 768px)" srcset="../../assets/guidance/promo-pattern-768.svg" width="285" height="268">
+        <img src="../../assets/guidance/promo-pattern-375.svg" width="220" height="207" alt="">
+      </picture>
+      <div class="lt-game-promo__inner">
+        <div class="lt-game-promo__copy">
+          <span class="lt-game-promo__mark"><img src="../../assets/guidance/hotpicks.svg" width="80" height="71" alt=""></span>
+          <h2 id="game-promo-title">Hot Picks is here. Try something new.</h2>
+        </div>
+        <a class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-game-promo__action" href="../hero/example.html#game-hero">
+          <span class="lt-button__label">Play Hot Picks</span>
+          <img src="../../assets/guidance/promo-arrow.svg" width="20" height="20" alt="">
+        </a>
+      </div>
+    </section>
+    <p class="lt-example-inset lt-example-status" id="link-feedback" role="status">Select a sample link to check its label.</p>
+  </main>
+  <script>
+    document.addEventListener("click", event => {
+      const link = event.target.closest("[data-sample-link]");
+      if (link) document.getElementById("link-feedback").textContent = link.textContent.trim() + " · Sample destination";
+    });
+  </script>
+</body>
+</html>

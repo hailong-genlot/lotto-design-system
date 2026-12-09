@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>奖级明细 · iLottery 组件检查</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../preview.css">
+  <link rel="stylesheet" href="./prize-breakdown.css">
+  <style>
+    .prize-specimen { max-inline-size: calc(1200px + 2 * var(--lt-space-32)); padding-inline: var(--lt-space-16); }
+    @media (min-width: 768px) { .prize-specimen { padding-inline: var(--lt-space-32); } }
+  </style>
+</head>
+<body class="preview-home">
+  <main class="preview-home__main prize-specimen">
+    <a class="preview-back" href="../../index.html">返回组件检查</a>
+    <h1>奖级明细</h1>
+    <section class="lt-prize-breakdown" id="prize-breakdown" aria-labelledby="prize-title" lang="en">
+      <h2 class="lt-prize-breakdown__title" id="prize-title">Prize breakdown</h2>
+      <table class="lt-prize-breakdown__table" aria-labelledby="prize-title" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Number of <span class="lt-prize-breakdown__label-break">matches</span></th>
+            <th scope="col" role="columnheader">All <span class="lt-prize-breakdown__label-break">winners</span></th>
+            <th scope="col" role="columnheader">Prize per <span class="lt-prize-breakdown__label-break">winner</span></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Match 6</th><td role="cell">1</td><td role="cell">Rollover</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Match 5</th><td role="cell">9</td><td role="cell">Rs 62,000</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Match 4</th><td role="cell">412</td><td role="cell">Rs 1,150</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Match 3</th><td role="cell">7,204</td><td role="cell">Rs 150</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iLottery 按钮</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./buttons.css">
+  <link rel="stylesheet" href="../preview.css">
+  <script src="./buttons.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--lt-color-text-primary);
+      background: var(--lt-color-surface-page);
+      font: var(--lt-font-body-default);
+    }
+    main { max-inline-size: 90rem; margin-inline: auto; padding: var(--lt-space-24); }
+    h1 { margin: 0 0 var(--lt-space-24); font: var(--lt-font-heading-h4); }
+    h2 { margin: 0 0 var(--lt-space-16); font: var(--lt-font-heading-h6); }
+    section + section, #variants { margin-block-start: var(--lt-space-40); }
+    .example-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--lt-space-08);
+    }
+    #activity {
+      display: block;
+      margin-block-start: var(--lt-space-12);
+      color: var(--lt-color-text-secondary);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--lt-color-border-muted);
+      border-radius: var(--lt-radius-08);
+      background: var(--lt-color-surface-default);
+    }
+    .table-scroll + .table-scroll { margin-block-start: var(--lt-space-16); }
+    table { inline-size: 100%; border-collapse: collapse; }
+    caption {
+      padding: var(--lt-space-12);
+      color: var(--lt-color-text-primary);
+      font: var(--lt-font-body-default-emphasis);
+      text-align: start;
+    }
+    th, td {
+      padding: var(--lt-space-12);
+      border-block-start: 1px solid var(--lt-color-border-muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+    th { background: var(--lt-color-surface-muted); font: var(--lt-font-body-small-emphasis); }
+    th[scope="row"] { text-align: start; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="preview-back" href="../index.html"><img src="../icons/chevron-left.svg" width="16" height="16" alt="">检查首页</a>
+    <h1>按钮</h1>
+    <section id="interaction" aria-labelledby="interaction-heading">
+      <h2 id="interaction-heading">交互示例</h2>
+      <div class="example-row">
+        <button type="button" class="lt-button lt-button--solid lt-button--medium" id="start-demo">
+          <img class="lt-button__spinner" src="../icons/loader.svg" width="16" height="16" alt="">
+          <span class="lt-button__label" lang="en">Continue</span>
+          <span class="lt-button__loading-label" lang="en">Loading…</span>
+          <img class="lt-button__icon" src="../icons/arrow-right.svg" width="16" height="16" alt="">
+        </button>
+        <button type="button" class="lt-button lt-button--outline lt-button--medium" id="end-demo" disabled>
+          <span class="lt-button__label">结束加载</span>
+        </button>
+        <button type="button" class="lt-button lt-button--icon lt-button--circle" id="icon-demo" aria-label="添加">
+          <img class="lt-button__icon" src="../icons/plus.svg" width="20" height="20" alt="">
+        </button>
+        <a class="lt-button lt-button--link lt-button--medium" href="#groups">
+          <span class="lt-button__label">查看按钮组</span>
+        </a>
+      </div>
+      <output id="activity" role="status">可用鼠标或 Tab、Enter 和空格操作。</output>
+    </section>
+    <div id="variants"></div>
+  </main>
+  <script>
+    const sizeNames = { small: "小号", medium: "中号", large: "大号" };
+    const buttonSizes = { small: 32, medium: 44, large: 56 };
+    const iconSizes = { small: 32, large: 36 };
+    const stateNames = {
+      default: "默认", hover: "悬停", pressed: "按下", focus: "聚焦",
+      disabled: "禁用", loading: "加载中"
+    };
+    const allStates = Object.keys(stateNames);
+    const variants = document.getElementById("variants");
+
+    // Markup below uses the fixed labels and asset names from this specimen.
+    function buttonMarkup({ type, size, state = "default", radius, shape, label, trailing }) {
+      const iconOnly = type === "icon";
+      const isLink = type === "link";
+      const isInactive = state === "disabled" || state === "loading";
+      const classes = ["lt-button", `lt-button--${type}`, `lt-button--${size}`];
+      if (radius === "pill") classes.push("lt-button--pill");
+      if (shape) classes.push(`lt-button--${shape}`);
+      const attributes = [
+        `class="${classes.join(" ")}"`,
+        `data-preview-state="${state}"`,
+        isLink ? (isInactive ? 'role="link" aria-disabled="true"' : 'href="#interaction"') : 'type="button"'
+      ];
+      if (!isLink && state === "disabled") attributes.push("disabled");
+      if (state === "loading") attributes.push('aria-busy="true"', ...(!isLink ? ['aria-disabled="true"'] : []));
+      if (iconOnly) attributes.push(`aria-label="${state === "loading" ? "加载中" : "添加"}"`);
+
+      const iconSize = iconOnly || size === "large" ? 20 : 16;
+      let content;
+      if (state === "loading") {
+        const spinner = `<img class="lt-button__spinner" src="../icons/loader.svg" width="${iconSize}" height="${iconSize}" alt="">`;
+        content = iconOnly ? spinner : `${spinner}<span class="lt-button__label" lang="en">Loading…</span>`;
+      } else if (iconOnly) {
+        content = '<img class="lt-button__icon" src="../icons/plus.svg" width="20" height="20" alt="">';
+      } else {
+        const arrow = trailing
+          ? `<img class="lt-button__icon" src="../icons/arrow-right.svg" width="${iconSize}" height="${iconSize}" alt="">`
+          : "";
+        content = `<span class="lt-button__label" lang="en">${label}</span>${arrow}`;
+      }
+      const element = isLink ? "a" : "button";
+      return `<${element} ${attributes.join(" ")}>${content}</${element}>`;
+    }
+
+    function tableMarkup(caption, headers, rows) {
+      return `<div class="table-scroll" role="region" aria-label="${caption}" tabindex="0">
+        <table>
+          <caption>${caption}</caption>
+          <thead><tr>${headers.map(text => `<th scope="col">${text}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(([heading, ...cells]) =>
+            `<tr><th scope="row">${heading}</th>${cells.map(cell => `<td>${cell}</td>`).join("")}</tr>`
+          ).join("")}</tbody>
+        </table>
+      </div>`;
+    }
+
+    function appendSpecimen(id, title, tables) {
+      variants.insertAdjacentHTML("beforeend", `<section id="${id}" aria-labelledby="${id}-heading">
+        <h2 id="${id}-heading">${title}</h2>${tables.join("")}
+      </section>`);
+    }
+
+    for (const [type, title, label] of [
+      ["solid", "实心按钮", "Continue"], ["outline", "描边按钮", "Cancel"],
+      ["text", "文字按钮", "Continue"], ["link", "链接按钮", "Learn more"]
+    ]) {
+      const states = type === "link" ? allStates.filter(state => state !== "pressed") : allStates;
+      const radii = type === "link" ? ["default"] : ["default", "pill"];
+      appendSpecimen(type, title, radii.map(radius => tableMarkup(
+        `${title} · ${radius === "pill" ? "全圆角" : "默认圆角"}`,
+        ["尺寸", ...states.map(state => stateNames[state])],
+        Object.entries(buttonSizes).map(([size, height]) => [
+          `${sizeNames[size]} ${height} px`,
+          ...states.map(state => buttonMarkup({
+            type, size, state, radius, label, trailing: type === "solid" && state === "default"
+          }))
+        ])
+      )));
+    }
+
+    const iconStates = ["default", "hover", "disabled", "loading"];
+    const shapes = { square: "方形", circle: "圆形", plain: "简洁" };
+    appendSpecimen("icons", "图标按钮", [tableMarkup("形状与状态",
+      ["尺寸 / 形状", ...iconStates.map(state => stateNames[state])],
+      Object.entries(iconSizes).flatMap(([size, length]) => Object.entries(shapes).map(([shape, name]) => [
+        `${sizeNames[size]} ${length} px · ${name}`,
+        ...iconStates.map(state => buttonMarkup({ type: "icon", size, state, shape }))
+      ]))
+    )]);
+
+    function groupMarkup(size, count, vertical) {
+      const buttons = Array.from({ length: count }, (_, index) => buttonMarkup({
+        type: index === 0 ? "solid" : "outline",
+        label: index === 0 ? "Primary" : "Secondary",
+        size
+      })).join("");
+      const direction = vertical ? "纵向" : "横向";
+      return `<div class="lt-button-group${vertical ? " lt-button-group--vertical" : ""}"
+        role="group" aria-label="${sizeNames[size]} ${direction} ${count} 个按钮">${buttons}</div>`;
+    }
+
+    appendSpecimen("groups", "按钮组", [tableMarkup("数量与排列", ["尺寸 / 数量", "横向", "纵向"],
+      Object.entries(buttonSizes).flatMap(([size, height]) => [2, 3].map(count => [
+        `${sizeNames[size]} ${height} px · ${count} 个`,
+        groupMarkup(size, count, false), groupMarkup(size, count, true)
+      ]))
+    )]);
+
+    const start = document.getElementById("start-demo");
+    const end = document.getElementById("end-demo");
+    const activity = document.getElementById("activity");
+    start.addEventListener("click", () => {
+      window.ltButtons.setLoading(start, true);
+      end.disabled = false;
+      activity.textContent = "加载中。可选择结束加载。";
+    });
+    end.addEventListener("click", () => {
+      window.ltButtons.setLoading(start, false);
+      start.focus();
+      end.disabled = true;
+      activity.textContent = "已恢复默认状态。";
+    });
+    document.getElementById("icon-demo").addEventListener("click", () => {
+      activity.textContent = "已触发添加按钮。";
+    });
+  </script>
+</body>
+</html>

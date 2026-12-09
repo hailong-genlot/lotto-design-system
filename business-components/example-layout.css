@@ -1,0 +1,23 @@
+body.lt-business-example {
+  margin: 0;
+  background: var(--lt-color-surface-page);
+  color: var(--lt-color-text-primary);
+  font: var(--lt-font-body-default);
+}
+
+.lt-example-header,
+.lt-example-inset {
+  box-sizing: border-box;
+  inline-size: min(1200px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.lt-example-header { padding-block: var(--lt-space-24); }
+.lt-example-header h1 { margin: var(--lt-space-08) 0 0; font: var(--lt-font-heading-h5); }
+.lt-example-header a { color: var(--lt-color-action-primary-default); }
+.lt-example-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lt-space-32); padding-block-end: var(--lt-space-32); }
+.lt-example-status { color: var(--lt-color-text-secondary); font: var(--lt-font-body-small); }
+
+@media (min-width: 768px) {
+  .lt-example-header, .lt-example-inset { inline-size: min(1200px, calc(100% - 64px)); }
+}

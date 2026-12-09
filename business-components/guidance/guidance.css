@@ -1,0 +1,157 @@
+.lt-how-to-play,
+.lt-resource-card {
+  box-sizing: border-box;
+  inline-size: min(100%, 343px);
+  border-radius: var(--lt-radius-24);
+  background: var(--lt-color-surface-default);
+  color: var(--lt-color-text-primary);
+}
+
+.lt-how-to-play { overflow: clip; box-shadow: var(--lt-shadow-raised); }
+.lt-how-to-play__cover {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 343 / 226;
+  object-fit: cover;
+}
+.lt-how-to-play__content {
+  display: grid;
+  justify-items: center;
+  gap: var(--lt-space-16);
+  padding: var(--lt-space-24);
+  text-align: center;
+}
+.lt-how-to-play__content h2 { margin: 0; font: var(--lt-font-heading-h6); }
+.lt-how-to-play__content .lt-button { --_lt-button-width: min(100%, 213px); }
+
+.lt-resource-card { padding: var(--lt-space-12) var(--lt-space-08); box-shadow: 0 2px 4px var(--lt-palette-shadow-slate-a08); }
+.lt-resource-card ul { margin: 0; padding: 0; list-style: none; }
+.lt-resource-card .lt-list-item {
+  box-sizing: border-box;
+  padding-block: var(--lt-space-12);
+  border-radius: var(--lt-radius-08);
+  color: var(--lt-color-action-primary-default);
+}
+.lt-resource-card .lt-list-item:is(:hover, :active) { background: var(--lt-color-surface-hover); }
+.lt-resource-card .lt-list-item__content { padding: 0; }
+.lt-resource-card .lt-list-item__title { font: var(--lt-font-body-default-emphasis); }
+.lt-resource-card :is(.lt-list-item__leading img, .lt-list-item__trailing) { filter: none; }
+
+.lt-game-promo {
+  --_lt-promo-height: 172px;
+  --_lt-promo-mark-width: 64px;
+  --_lt-promo-mark-height: 64px;
+  --_lt-promo-mark-image: 48px;
+  --_lt-promo-title: var(--lt-font-body-medium-emphasis);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--lt-color-text-primary);
+  background: var(--lt-color-game-hot-picks-promo);
+}
+
+.lt-game-promo__pattern {
+  position: absolute;
+  z-index: -1;
+  inset: 1px -39px auto auto;
+  pointer-events: none;
+}
+.lt-game-promo__pattern img { display: block; }
+.lt-game-promo__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  align-content: center;
+  gap: var(--lt-space-16);
+  min-block-size: var(--_lt-promo-height);
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding: var(--lt-space-24) var(--lt-space-16);
+}
+.lt-game-promo__copy { display: flex; align-items: center; gap: var(--lt-space-16); min-inline-size: 0; }
+.lt-game-promo__copy h2 { min-inline-size: 0; margin: 0; font: var(--_lt-promo-title); overflow-wrap: anywhere; }
+.lt-game-promo__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--_lt-promo-mark-width);
+  block-size: var(--_lt-promo-mark-height);
+  border-radius: var(--lt-radius-12);
+  background: var(--lt-color-surface-default);
+}
+.lt-game-promo__mark img { inline-size: var(--_lt-promo-mark-image); block-size: auto; }
+.lt-game-promo__action {
+  --_lt-button-width: 100%;
+  --_lt-button-font: var(--lt-font-body-default-emphasis);
+  --_lt-button-ink: var(--lt-color-text-primary);
+  --_lt-button-border: transparent;
+}
+.lt-game-promo__action:not([aria-disabled="true"]):is(:hover, :active) {
+  --_lt-button-fill: var(--lt-color-surface-hover);
+  --_lt-button-ink: var(--lt-color-text-primary);
+  --_lt-button-border: transparent;
+}
+.lt-game-promo [hidden] { display: none; }
+
+.lt-guidance-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--lt-space-24);
+}
+
+@media (min-width: 768px) {
+  .lt-how-to-play, .lt-resource-card { inline-size: min(100%, 340px); }
+  .lt-how-to-play__cover { aspect-ratio: 340 / 224; }
+  .lt-how-to-play__content .lt-button { --_lt-button-width: min(100%, 211px); }
+  .lt-game-promo {
+    --_lt-promo-height: 160px;
+    --_lt-promo-mark-width: 80px;
+    --_lt-promo-mark-height: 76px;
+    --_lt-promo-mark-image: 56px;
+    --_lt-promo-title: var(--lt-font-heading-h6);
+  }
+  .lt-game-promo__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--lt-space-24);
+    padding: var(--lt-space-40) 0;
+    margin-inline: max(var(--lt-space-32), calc((100% - 1200px) / 2));
+  }
+  .lt-game-promo__copy { gap: var(--lt-space-24); }
+  .lt-game-promo__pattern { inset: -22px -14px auto auto; }
+  .lt-game-promo__mark { border-radius: var(--lt-radius-16); }
+  .lt-game-promo__action { --_lt-button-width: 180px; }
+}
+
+@media (min-width: 1024px) {
+  .lt-how-to-play, .lt-resource-card { inline-size: min(100%, 304px); }
+  .lt-how-to-play__cover { aspect-ratio: 304 / 201; }
+  .lt-how-to-play__content .lt-button { --_lt-button-width: min(100%, 188px); }
+  .lt-game-promo {
+    --_lt-promo-height: 192px;
+    --_lt-promo-mark-width: 96px;
+    --_lt-promo-mark-height: 88px;
+    --_lt-promo-mark-image: 68px;
+    --_lt-promo-title: var(--lt-font-heading-h5);
+  }
+  .lt-game-promo__inner { padding-block: var(--lt-space-48); }
+  .lt-game-promo__pattern { inset: -38px -16px auto auto; }
+  .lt-game-promo__action { --_lt-button-height: 48px; }
+}
+
+@media (min-width: 1440px) {
+  .lt-how-to-play, .lt-resource-card { inline-size: min(100%, 384px); }
+  .lt-how-to-play__cover { aspect-ratio: 384 / 253; }
+  .lt-how-to-play__content .lt-button { --_lt-button-width: min(100%, 224px); }
+  .lt-game-promo {
+    --_lt-promo-height: 240px;
+    --_lt-promo-mark-width: 112px;
+    --_lt-promo-mark-height: 104px;
+    --_lt-promo-mark-image: 80px;
+  }
+  .lt-game-promo__inner { gap: var(--lt-space-32); padding-block: var(--lt-space-64); }
+  .lt-game-promo__copy { gap: var(--lt-space-32); }
+  .lt-game-promo__pattern { inset-inline-end: var(--lt-space-08); }
+}

@@ -1,0 +1,209 @@
+.lt-button {
+  --_lt-button-width: 120px;
+  --_lt-button-height: var(--lt-space-32);
+  --_lt-button-font: var(--lt-font-body-caption-emphasis);
+  --_lt-button-icon-small: var(--lt-space-16);
+  --_lt-button-ink: var(--lt-color-action-primary-default);
+  --_lt-button-filter: url("#lt-button-ink-action");
+  --_lt-button-fill: transparent;
+  --_lt-button-border: transparent;
+
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lt-space-08);
+  inline-size: var(--_lt-button-width);
+  block-size: var(--_lt-button-height);
+  padding: 0 var(--lt-space-16);
+  border: 0;
+  border-radius: var(--lt-radius-08);
+  background-color: var(--_lt-button-fill);
+  color: var(--_lt-button-ink);
+  font: var(--_lt-button-font);
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Figma's inside stroke does not take up layout space. */
+.lt-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--_lt-button-border);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lt-button--medium {
+  --_lt-button-width: 152px;
+  --_lt-button-height: 44px;
+  --_lt-button-font: var(--lt-font-body-small-emphasis);
+}
+
+.lt-button--large {
+  --_lt-button-width: 180px;
+  --_lt-button-height: 56px;
+  --_lt-button-font: var(--lt-font-body-default-emphasis);
+  --_lt-button-icon-small: 20px;
+}
+
+.lt-button:is(.lt-button--pill, .lt-button--circle) {
+  border-radius: var(--lt-radius-full);
+}
+
+.lt-button--solid {
+  --_lt-button-ink: var(--lt-color-text-inverse);
+  --_lt-button-filter: url("#lt-button-ink-inverse");
+  --_lt-button-fill: var(--lt-color-action-primary-default);
+}
+
+.lt-button--outline {
+  --_lt-button-fill: var(--lt-color-surface-default);
+  --_lt-button-border: var(--lt-color-action-primary-default);
+}
+
+.lt-button--icon {
+  --_lt-button-width: var(--lt-space-32);
+  --_lt-button-height: var(--_lt-button-width);
+  --_lt-button-ink: var(--lt-color-text-primary);
+  --_lt-button-filter: url("#lt-button-ink-text");
+  --_lt-button-fill: var(--lt-color-surface-default);
+  --_lt-button-border: var(--lt-color-border-default);
+  --_lt-button-icon-small: 20px;
+  padding: 0;
+}
+
+.lt-button--icon.lt-button--large {
+  --_lt-button-width: 36px;
+}
+
+.lt-button--icon.lt-button--plain {
+  --_lt-button-fill: transparent;
+  --_lt-button-border: transparent;
+}
+
+.lt-button__label,
+.lt-button__loading-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lt-button__icon,
+.lt-button__spinner {
+  display: block;
+  flex: none;
+  inline-size: var(--_lt-button-icon-small);
+  block-size: var(--_lt-button-icon-small);
+  filter: var(--_lt-button-filter);
+}
+
+.lt-button__icon--leading {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.lt-button__spinner,
+.lt-button__loading-label,
+.lt-button[aria-busy="true"] .lt-button__icon,
+.lt-button[aria-busy="true"]:has(.lt-button__loading-label) .lt-button__label {
+  display: none;
+}
+
+.lt-button[aria-busy="true"] :is(.lt-button__spinner, .lt-button__loading-label) {
+  display: block;
+}
+
+/* The explicit state attribute is used by the specimen page. */
+.lt-button--solid:not(.lt-button--medium):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):is(:hover:not([data-preview-state]), [data-preview-state="hover"]) {
+  --_lt-button-fill: var(--lt-color-action-primary-hover);
+}
+
+.lt-button--solid.lt-button--medium:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):is(:hover:not([data-preview-state]), [data-preview-state="hover"]) {
+  --_lt-button-border: var(--lt-color-action-primary-hover);
+}
+
+.lt-button--solid:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):is(:active:not([data-preview-state]), [data-preview-state="pressed"]) {
+  --_lt-button-fill: var(--lt-color-action-primary-pressed);
+  --_lt-button-border: transparent;
+}
+
+.lt-button:is(.lt-button--outline, .lt-button--text):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):is(:hover:not([data-preview-state]), :active:not([data-preview-state]), [data-preview-state="hover"], [data-preview-state="pressed"]) {
+  --_lt-button-fill: var(--lt-color-action-subtle-default);
+}
+
+.lt-button--link:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):is(:hover:not([data-preview-state]), [data-preview-state="hover"]) {
+  --_lt-button-ink: var(--lt-color-action-primary-hover);
+  --_lt-button-filter: url("#lt-button-ink-hover");
+}
+
+.lt-button--link:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):is(:hover:not([data-preview-state]), [data-preview-state="hover"]) .lt-button__label {
+  box-shadow: inset 0 -1px currentColor;
+}
+
+.lt-button--icon:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):is(:hover:not([data-preview-state]), [data-preview-state="hover"]) {
+  --_lt-button-fill: var(--lt-color-surface-hover);
+}
+
+.lt-button--icon.lt-button--plain:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):is(:hover:not([data-preview-state]), [data-preview-state="hover"]) {
+  --_lt-button-fill: var(--lt-color-action-subtle-default);
+}
+
+.lt-button:not(.lt-button--icon):is(:focus-visible, [data-preview-state="focus"]) {
+  outline: none;
+  box-shadow: var(--lt-shadow-focus);
+}
+
+.lt-button:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  --_lt-button-ink: var(--lt-color-text-disabled);
+  --_lt-button-filter: url("#lt-button-ink-disabled");
+  cursor: not-allowed;
+}
+
+.lt-button--solid:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  --_lt-button-fill: var(--lt-color-surface-disabled);
+}
+
+.lt-button--outline:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  --_lt-button-border: var(--lt-color-border-muted);
+}
+
+.lt-button--icon:not(.lt-button--plain):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  --_lt-button-fill: var(--lt-color-surface-disabled);
+  --_lt-button-border: var(--lt-color-border-muted);
+}
+
+.lt-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.lt-button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lt-space-08);
+}
+
+.lt-button-group--vertical {
+  flex-direction: column;
+}
+
+@media (forced-colors: active) {
+  .lt-button:is(.lt-button--solid, .lt-button--outline, .lt-button--icon:not(.lt-button--plain))::after {
+    border-color: currentColor;
+  }
+
+  .lt-button:not(.lt-button--icon):is(:focus-visible, [data-preview-state="focus"]) {
+    outline: 1px solid Highlight;
+  }
+
+  .lt-button-icon-ink {
+    flood-color: ButtonText !important;
+  }
+}

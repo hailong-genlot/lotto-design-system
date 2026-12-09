@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>头奖与倒计时 · iLottery 组件检查</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../base-components/buttons.css">
+  <link rel="stylesheet" href="../../preview.css">
+  <link rel="stylesheet" href="./jackpot-countdown.css">
+  <script src="./jackpot-countdown.js" defer></script>
+  <script src="./example.js" defer></script>
+  <style>
+    .countdown-specimens { max-inline-size: calc(1600px + 2 * var(--lt-space-24)); }
+    .countdown-specimens section { margin-block-start: var(--lt-space-48); }
+    .countdown-specimens section > h2 { margin-block: 0 var(--lt-space-16); font: var(--lt-font-heading-h6); }
+    .countdown-specimens .headline-card > h2 { margin-block-end: calc(var(--lt-space-24) + var(--lt-space-16)); }
+    .countdown-specimens .lt-button { inline-size: auto; }
+  </style>
+</head>
+<body class="preview-home">
+  <main class="preview-home__main countdown-specimens">
+    <a class="preview-back" href="../../index.html">返回组件检查</a>
+    <h1>头奖与倒计时</h1>
+    <button class="lt-button lt-button--solid lt-button--medium" type="button" id="start-countdown">
+      <span class="lt-button__label">试跑 10 秒倒计时</span>
+    </button>
+    <p id="countdown-status" role="status">当前显示 Figma 样例读数。</p>
+
+    <section class="headline-card" id="jackpot" aria-labelledby="jackpot-heading">
+      <h2 id="jackpot-heading">头奖截票卡</h2>
+      <article class="lt-jackpot" lang="en">
+        <p class="lt-jackpot__cutoff">Sales close at 19:00</p>
+        <div class="lt-jackpot__prize">
+          <h2>This week’s jackpot</h2>
+          <p class="lt-jackpot__amount">Rs 42M</p>
+        </div>
+        <hr class="lt-jackpot__rule">
+        <div class="lt-jackpot__timer">
+          <h3 id="sales-close-heading">Sales close in</h3>
+          <div role="timer" aria-labelledby="sales-close-heading" data-lt-countdown>
+            <dl class="lt-jackpot__units">
+              <div class="lt-jackpot__unit"><dt>Hrs</dt><dd data-countdown-unit="hours">53</dd></div>
+              <div class="lt-jackpot__unit"><dt>Mins</dt><dd data-countdown-unit="minutes">34</dd></div>
+              <div class="lt-jackpot__unit"><dt>Secs</dt><dd data-countdown-unit="seconds">09</dd></div>
+            </dl>
+          </div>
+        </div>
+        <dl class="lt-jackpot__next">
+          <dt>Next draw</dt><dd><time datetime="09-09">Wed, 9 September</time></dd>
+        </dl>
+      </article>
+    </section>
+
+    <section id="next-draw" aria-labelledby="next-draw-heading">
+      <h2 id="next-draw-heading">下期开奖倒计时横幅</h2>
+      <article class="lt-next-draw" lang="en">
+        <div class="lt-next-draw__heading">
+          <h2 id="draw-time-heading">Time for next draw</h2>
+          <p>Wednesday 16th September 19:00</p>
+        </div>
+        <div class="lt-next-draw__units" role="timer" aria-labelledby="draw-time-heading" data-lt-countdown>
+          <div class="lt-next-draw__unit"><span>Days</span><strong data-countdown-unit="days">02</strong></div>
+          <span class="lt-next-draw__separator" aria-hidden="true">:</span>
+          <div class="lt-next-draw__unit"><span>Hours</span><strong data-countdown-unit="hours">05</strong></div>
+          <span class="lt-next-draw__separator" aria-hidden="true">:</span>
+          <div class="lt-next-draw__unit"><span>Minutes</span><strong data-countdown-unit="minutes">20</strong></div>
+          <span class="lt-next-draw__separator" aria-hidden="true">:</span>
+          <div class="lt-next-draw__unit"><span>Seconds</span><strong data-countdown-unit="seconds">04</strong></div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

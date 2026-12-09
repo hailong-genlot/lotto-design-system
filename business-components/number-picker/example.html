@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>选号面板 · iLottery 组件检查</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../base-components/buttons.css">
+  <link rel="stylesheet" href="../../base-components/forms.css">
+  <link rel="stylesheet" href="../../base-components/navigation.css">
+  <link rel="stylesheet" href="../../preview.css">
+  <link rel="stylesheet" href="../number-ball/number-ball.css">
+  <link rel="stylesheet" href="./number-picker.css">
+  <script src="../../base-components/buttons.js" defer></script>
+  <script src="../../base-components/forms.js" defer></script>
+  <script src="../number-ball/number-ball.js" defer></script>
+  <script src="./number-picker.js" defer></script>
+  <script src="./example.js" defer></script>
+  <style>
+    .picker-specimens { max-inline-size: calc(1200px + 2 * var(--lt-space-32)); padding-inline: var(--lt-space-16); }
+    .picker-specimens > section + section { margin-block-start: var(--lt-space-48); }
+    @media (min-width: 768px) { .picker-specimens { padding-inline: var(--lt-space-32); } }
+  </style>
+</head>
+<body class="preview-home">
+  <main class="preview-home__main picker-specimens">
+    <a class="preview-back" href="../../index.html">返回组件检查</a>
+    <h1>选号面板</h1>
+    <p>示例使用本地号码、期数和价格数据，可试用手选、机选、收藏和投注行编辑。</p>
+    <section class="lt-pick-panel" id="number-picker" data-lt-pick-panel aria-labelledby="selection-title" lang="en">
+      <div class="lt-pick-panel__selection">
+        <header class="lt-pick-panel__header">
+          <h2 class="lt-pick-panel__title" id="selection-title">Select your numbers</h2>
+          <output class="lt-pick-panel__count" data-pick-count>6 / 6 selected</output>
+          <div class="lt-pick-panel__utilities">
+            <button class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-pick-button" type="button" data-pick-action="save"><img class="lt-button__icon lt-button__icon--leading" src="../../icons/heart.svg" width="20" height="20" alt=""><span class="lt-button__label">Save</span></button>
+            <button class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-pick-button" type="button" data-pick-action="clear"><img class="lt-button__icon lt-button__icon--leading" src="../../icons/trash.svg" width="20" height="20" alt=""><span class="lt-button__label">Clear</span></button>
+          </div>
+        </header>
+        <div class="lt-pick-panel__numbers" data-lt-number-picker role="group" aria-labelledby="selection-title"></div>
+        <p class="lt-pick-panel__message" data-pick-message role="status"></p>
+      </div>
+      <section class="lt-play-settings" data-lt-play-settings lang="en" aria-labelledby="picker-settings-title">
+        <h2 class="lt-play-settings__title" id="picker-settings-title">Play settings</h2>
+        <fieldset class="lt-tablist lt-tablist--segment lt-play-settings__modes" aria-label="Purchase mode">
+          <label class="lt-tab"><input class="lt-visually-hidden" type="radio" name="picker-mode" value="once" data-play-mode>Buy once</label>
+          <label class="lt-tab"><input class="lt-visually-hidden" type="radio" name="picker-mode" value="subscribe" data-play-mode checked>Subscribe</label>
+        </fieldset>
+        <div class="lt-play-settings__add-on">
+          <div class="lt-play-settings__add-on-copy">
+            <p id="picker-plus-label">Add Loto Plus</p>
+            <p id="picker-plus-price">+Rs 20 per line</p>
+          </div>
+          <label class="lt-switch lt-play-settings__switch">
+            <input type="checkbox" role="switch" aria-labelledby="picker-plus-label" aria-describedby="picker-plus-price" data-play-plus>
+            <span class="lt-switch__track" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="lt-play-settings__draws">
+          <div class="lt-play-settings__draw-head">
+            <label for="picker-draws">Draws</label>
+            <p id="picker-draws-note">One entry per draw</p>
+          </div>
+          <div class="lt-field lt-play-settings__field" data-lt-input>
+            <div class="lt-field__control">
+              <input class="lt-field__input" id="picker-draws" type="number" inputmode="numeric" min="1" step="1" value="1"
+                aria-describedby="picker-draws-note picker-draws-error" data-play-draws required>
+              <div class="lt-play-settings__stepper">
+                <button class="lt-field__tool" type="button" data-step="up" aria-label="Increase draws">
+                  <img class="lt-field__icon" src="../../icons/chevron-up.svg" width="16" height="16" alt="">
+                </button>
+                <button class="lt-field__tool" type="button" data-step="down" aria-label="Decrease draws">
+                  <img class="lt-field__icon" src="../../icons/chevron-down.svg" width="16" height="16" alt="">
+                </button>
+              </div>
+            </div>
+            <p class="lt-field__error" id="picker-draws-error" data-play-error hidden>Enter a whole number of draws, at least 1.</p>
+          </div>
+          <div class="lt-play-settings__presets" role="group" aria-label="Draw presets">
+            <button class="lt-button lt-button--solid lt-button--medium" type="button" data-play-preset="1" aria-pressed="true"><span class="lt-button__label">×1</span></button>
+            <button class="lt-button lt-button--outline lt-button--medium" type="button" data-play-preset="2" aria-pressed="false"><span class="lt-button__label">×2</span></button>
+            <button class="lt-button lt-button--outline lt-button--medium" type="button" data-play-preset="4" aria-pressed="false"><span class="lt-button__label">×4</span></button>
+            <button class="lt-button lt-button--outline lt-button--medium" type="button" data-play-preset="8" aria-pressed="false"><span class="lt-button__label">×8</span></button>
+          </div>
+        </div>
+      </section>
+      <div class="lt-pick-panel__tools">
+        <button class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-pick-button" type="button" data-pick-action="quick"><img class="lt-button__icon lt-button__icon--leading" src="../../icons/random-dice.svg" width="20" height="20" alt=""><span class="lt-button__label">Quick Pick</span></button>
+        <button class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-pick-button" type="button" data-pick-action="add"><img class="lt-button__icon lt-button__icon--leading" src="../../icons/plus.svg" width="20" height="20" alt=""><span class="lt-button__label">Add line</span></button>
+      </div>
+      <section class="lt-pick-panel__lines" id="your-lines" aria-labelledby="lines-title">
+        <header class="lt-pick-panel__lines-head">
+          <h2 id="lines-title">Your lines</h2>
+          <button class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-pick-button" type="button" data-pick-action="clear-all"><span class="lt-button__label">Clear all</span></button>
+        </header>
+        <p data-pick-empty hidden>No lines added.</p>
+        <div class="lt-pick-panel__line-list" data-pick-lines></div>
+        <template data-pick-row>
+          <article class="lt-pick-line">
+            <header class="lt-pick-line__header">
+              <div>
+                <h3 class="lt-pick-line__title" data-line-title></h3>
+                <p class="lt-pick-line__label" data-line-game></p>
+              </div>
+              <div class="lt-pick-line__actions">
+                <button class="lt-button lt-button--link" type="button" data-line-action="edit"><span class="lt-button__label">Edit</span></button>
+                <button class="lt-button lt-button--link" type="button" data-line-action="clear"><span class="lt-button__label">Clear</span></button>
+              </div>
+            </header>
+            <div class="lt-pick-line__numbers">
+              <ul class="lt-number-balls" data-line-numbers aria-label="Selected numbers" role="list"></ul>
+              <span class="lt-pick-line__amount" data-line-price></span>
+            </div>
+          </article>
+        </template>
+      </section>
+    </section>
+    <section class="lt-play-settings lt-play-settings--specimen" id="play-settings" data-lt-play-settings lang="en" aria-labelledby="standalone-settings-title">
+      <h2 class="lt-play-settings__title" id="standalone-settings-title">Play settings</h2>
+      <fieldset class="lt-tablist lt-tablist--segment lt-play-settings__modes" aria-label="Purchase mode">
+        <label class="lt-tab"><input class="lt-visually-hidden" type="radio" name="standalone-mode" value="once" data-play-mode>Buy once</label>
+        <label class="lt-tab"><input class="lt-visually-hidden" type="radio" name="standalone-mode" value="subscribe" data-play-mode checked>Subscribe</label>
+      </fieldset>
+      <div class="lt-play-settings__add-on">
+        <div class="lt-play-settings__add-on-copy">
+          <p id="standalone-plus-label">Add Loto Plus</p>
+          <p id="standalone-plus-price">+Rs 20 per line</p>
+        </div>
+        <label class="lt-switch lt-play-settings__switch">
+          <input type="checkbox" role="switch" aria-labelledby="standalone-plus-label" aria-describedby="standalone-plus-price" data-play-plus>
+          <span class="lt-switch__track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="lt-play-settings__draws">
+        <div class="lt-play-settings__draw-head">
+          <label for="standalone-draws">Draws</label>
+          <p id="standalone-draws-note">One entry per draw</p>
+        </div>
+        <div class="lt-field lt-play-settings__field" data-lt-input>
+          <div class="lt-field__control">
+            <input class="lt-field__input" id="standalone-draws" type="number" inputmode="numeric" min="1" step="1" value="1"
+              aria-describedby="standalone-draws-note standalone-draws-error" data-play-draws required>
+            <div class="lt-play-settings__stepper">
+              <button class="lt-field__tool" type="button" data-step="up" aria-label="Increase draws">
+                <img class="lt-field__icon" src="../../icons/chevron-up.svg" width="16" height="16" alt="">
+              </button>
+              <button class="lt-field__tool" type="button" data-step="down" aria-label="Decrease draws">
+                <img class="lt-field__icon" src="../../icons/chevron-down.svg" width="16" height="16" alt="">
+              </button>
+            </div>
+          </div>
+          <p class="lt-field__error" id="standalone-draws-error" data-play-error hidden>Enter a whole number of draws, at least 1.</p>
+        </div>
+        <div class="lt-play-settings__presets" role="group" aria-label="Draw presets">
+          <button class="lt-button lt-button--solid lt-button--medium" type="button" data-play-preset="1" aria-pressed="true"><span class="lt-button__label">×1</span></button>
+          <button class="lt-button lt-button--outline lt-button--medium" type="button" data-play-preset="2" aria-pressed="false"><span class="lt-button__label">×2</span></button>
+          <button class="lt-button lt-button--outline lt-button--medium" type="button" data-play-preset="4" aria-pressed="false"><span class="lt-button__label">×4</span></button>
+          <button class="lt-button lt-button--outline lt-button--medium" type="button" data-play-preset="8" aria-pressed="false"><span class="lt-button__label">×8</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

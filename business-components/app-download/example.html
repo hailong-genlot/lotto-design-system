@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App download · iLottery</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../example-layout.css">
+  <link rel="stylesheet" href="./app-download.css">
+</head>
+<body class="lt-business-example">
+  <header class="lt-example-header"><a href="../../index.html">Component checks</a><h1>App download</h1></header>
+  <main class="lt-example-list">
+    <section class="lt-app-download" aria-labelledby="download-title">
+      <div class="lt-app-download__inner">
+        <div class="lt-app-download__content">
+          <div class="lt-app-download__intro">
+            <h2 id="download-title">Play Loto in your Phone</h2>
+            <p>Face ID login, push alert draw results, and ticket scanning. Loto, Loto Vert, and Hotpicks inside one app.</p>
+          </div>
+          <div class="lt-app-download__stores">
+            <a href="#store-feedback" data-store="App Store">
+              <picture>
+                <source media="(min-width: 1440px)" srcset="../../assets/app-download/app-store-1440.png" width="168" height="56">
+                <source media="(min-width: 1024px)" srcset="../../assets/app-download/app-store-1024.png" width="156" height="52">
+                <source media="(min-width: 768px)" srcset="../../assets/app-download/app-store-768.png" width="144" height="48">
+                <img src="../../assets/app-download/app-store-375.png" width="132" height="44" alt="Download on the App Store">
+              </picture>
+            </a>
+            <a href="#store-feedback" data-store="Google Play">
+              <picture>
+                <source media="(min-width: 1440px)" srcset="../../assets/app-download/google-play-1440.svg" width="189" height="56">
+                <source media="(min-width: 1024px)" srcset="../../assets/app-download/google-play-1024.svg" width="176" height="52">
+                <source media="(min-width: 768px)" srcset="../../assets/app-download/google-play-768.svg" width="162" height="48">
+                <img src="../../assets/app-download/google-play-375.svg" width="149" height="44" alt="Get it on Google Play">
+              </picture>
+            </a>
+          </div>
+          <dl class="lt-app-download__metrics">
+            <div class="lt-app-download__metric lt-app-download__rating"><dt>120K+ Ratings</dt><dd>4.8 <span class="lt-app-download__stars" aria-hidden="true">★★★★★</span></dd></div>
+            <div class="lt-app-download__metric"><dt>Downloads</dt><dd>
+              <picture>
+                <source media="(min-width: 768px)" srcset="../../assets/app-download/download-24.svg" width="24" height="24">
+                <img src="../../assets/app-download/download-20.svg" width="20" height="20" alt="">
+              </picture>1M+</dd></div>
+            <div class="lt-app-download__metric"><dt>Secure &amp; Trusted</dt><dd>
+              <picture>
+                <source media="(min-width: 768px)" srcset="../../assets/app-download/security-24.svg" width="24" height="24">
+                <img src="../../assets/app-download/security-20.svg" width="20" height="20" alt="">
+              </picture>100%</dd></div>
+          </dl>
+          <ul class="lt-app-download__features" aria-label="App features">
+            <li class="lt-app-download__feature">
+              <picture><source media="(min-width: 768px)" srcset="../../assets/app-download/face-24.svg" width="24" height="24"><img src="../../assets/app-download/face-20.svg" width="20" height="20" alt=""></picture>
+              <div><strong>Face ID Login</strong><p>Secure &amp; fast access</p></div>
+            </li>
+            <li class="lt-app-download__feature">
+              <picture><source media="(min-width: 768px)" srcset="../../assets/app-download/bell-24.svg" width="24" height="24"><img src="../../assets/app-download/bell-20.svg" width="20" height="20" alt=""></picture>
+              <div><strong>Instant Alerts</strong><p>Never miss a draw</p></div>
+            </li>
+            <li class="lt-app-download__feature">
+              <picture><source media="(min-width: 768px)" srcset="../../assets/app-download/ticket-24.svg" width="24" height="24"><img src="../../assets/app-download/ticket-20.svg" width="20" height="20" alt=""></picture>
+              <div><strong>Ticket Scan</strong><p>Check tickets easily</p></div>
+            </li>
+            <li class="lt-app-download__feature">
+              <picture><source media="(min-width: 768px)" srcset="../../assets/app-download/games-24.svg" width="24" height="24"><img src="../../assets/app-download/games-20.svg" width="20" height="20" alt=""></picture>
+              <div><strong>All Games</strong><p>Loto, Vert &amp; Hotpicks</p></div>
+            </li>
+          </ul>
+        </div>
+        <img class="lt-app-download__phone" src="../../assets/app-download/phone.png" width="1024" height="1536" alt="Lottotech mobile application showing the jackpot, latest results and next draw">
+      </div>
+    </section>
+    <p class="lt-example-inset lt-example-status" id="store-feedback" role="status">Select a badge to check its download link.</p>
+  </main>
+  <script>
+    document.addEventListener("click", event => {
+      const store = event.target.closest("[data-store]");
+      if (store) document.getElementById("store-feedback").textContent = store.dataset.store + " · Sample destination";
+    });
+  </script>
+</body>
+</html>

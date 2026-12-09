@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draw results · iLottery</title>
+  <link rel="stylesheet" href="../base-components/tokens.css">
+  <link rel="stylesheet" href="../base-components/buttons.css">
+  <link rel="stylesheet" href="../base-components/forms.css">
+  <link rel="stylesheet" href="../base-components/navigation.css">
+  <link rel="stylesheet" href="../business-components/number-ball/number-ball.css">
+  <link rel="stylesheet" href="../business-components/draw-results/draw-results.css">
+  <link rel="stylesheet" href="../business-components/prize-breakdown/prize-breakdown.css">
+  <link rel="stylesheet" href="./draw-results-demo.css">
+  <script src="../base-components/buttons.js" defer></script>
+  <script src="../base-components/forms.js" defer></script>
+  <script src="../base-components/navigation.js" defer></script>
+  <script src="../business-components/draw-results/draw-results.js" defer></script>
+  <script src="./draw-results-demo-data.js" defer></script>
+  <script src="./draw-results-demo.js" defer></script>
+</head>
+<body class="results-demo">
+  <a class="results-skip" href="#main">Skip to results</a>
+  <header class="lt-system-nav lt-system-nav--top results-header">
+    <div class="lt-system-nav__inner results-wrap">
+      <a class="lt-system-nav__logo" href="./home-demo.html" aria-label="iLottery home">
+        <img src="../assets/navigation/lotto-wordmark.svg" width="97" height="30" alt="">
+      </a>
+      <nav class="lt-system-nav__links" aria-label="Main navigation">
+        <a class="lt-nav-item" href="./home-demo.html">Home</a>
+        <a class="lt-nav-item" href="#latest-draw" aria-current="page">Results</a>
+        <a class="lt-nav-item" href="#past-draws">Past draws</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="results-intro">
+      <div class="results-wrap results-intro__layout">
+        <div>
+          <h1>Draw results</h1>
+          <p>See the latest winning numbers and prizes, or look up a past draw.</p>
+        </div>
+        <a class="lt-button lt-button--outline lt-button--medium lt-button--pill results-intro__link" href="#past-draws">
+          <span class="lt-button__label">Browse past draws</span>
+          <img class="lt-button__icon" src="../icons/chevron-down.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </div>
+
+    <div class="results-wrap results-content">
+      <section class="results-current" id="latest-draw" aria-labelledby="current-title">
+        <fieldset class="lt-tablist lt-tablist--pill lt-draw-filters results-games" aria-label="Draw game">
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="draw-game" value="loto" checked>Loto</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="draw-game" value="loto-plus">Loto Plus</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="draw-game" value="loto-vert">Loto Vert</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="draw-game" value="hot-picks">Hot Picks</label>
+        </fieldset>
+        <article class="lt-draw-detail" data-draw-detail aria-labelledby="current-title">
+          <header class="results-detail-head">
+            <h2 class="lt-draw-detail__title" id="current-title" tabindex="-1">Latest Loto results</h2>
+            <button class="lt-button lt-button--link lt-button--small results-latest" type="button" data-latest hidden><span class="lt-button__label">Back to latest</span></button>
+          </header>
+          <div class="lt-draw-detail__body">
+            <button class="lt-button lt-button--icon lt-button--circle lt-draw-arrow lt-draw-arrow--previous" type="button" aria-label="Previous draw" data-draw-previous>
+              <img class="lt-button__icon" src="../icons/arrow-right.svg" width="20" height="20" alt="">
+            </button>
+            <div class="lt-draw-detail__date">
+              <div class="results-draw-meta" aria-live="polite">
+                <time data-draw-date datetime="2026-12-05">Sat, 5 Dec 2026</time>
+                <p class="lt-draw-detail__draw" data-draw-number>Draw 3206</p>
+              </div>
+              <div class="lt-field lt-draw-calendar lt-draw-calendar--day" data-lt-date data-today="2026-12-05" data-min="2026-09-30" data-max="2026-12-05" data-calendar-label="Select a draw date">
+                <div class="lt-field__anchor">
+                  <button class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-button--calendar-day" type="button" id="result-draw-date" data-date-trigger>
+                    <img class="lt-button__icon" src="../icons/calendar.svg" width="20" height="20" alt="">
+                    <span class="lt-button__label">Change date</span>
+                    <span data-date-text hidden></span>
+                  </button>
+                </div>
+                <input type="hidden" value="2026-12-05" data-date-value>
+              </div>
+            </div>
+            <div class="results-winning">
+              <p class="results-winning__label">Winning numbers</p>
+              <ul class="lt-number-balls lt-draw-detail__numbers" data-draw-numbers aria-label="Winning numbers" role="list">
+                <li class="lt-number-ball" data-state="drawn">02</li>
+                <li class="lt-number-ball" data-state="drawn">03</li>
+                <li class="lt-number-ball" data-state="drawn">22</li>
+                <li class="lt-number-ball" data-state="drawn">29</li>
+                <li class="lt-number-ball" data-state="drawn">32</li>
+                <li class="lt-number-ball" data-state="drawn">36</li>
+              </ul>
+              <p class="results-first-number" data-first-number hidden></p>
+            </div>
+            <button class="lt-button lt-button--icon lt-button--circle lt-draw-arrow lt-draw-arrow--next" type="button" aria-label="Next draw" data-draw-next disabled>
+              <img class="lt-button__icon" src="../icons/arrow-right.svg" width="20" height="20" alt="">
+            </button>
+          </div>
+          <output data-draw-status role="status"></output>
+        </article>
+
+        <section class="lt-prize-breakdown" aria-labelledby="prize-title">
+          <h2 class="lt-prize-breakdown__title" id="prize-title">Prize breakdown</h2>
+          <table class="lt-prize-breakdown__table" aria-labelledby="prize-title" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Number of <span class="lt-prize-breakdown__label-break">matches</span></th>
+                <th scope="col" role="columnheader">All <span class="lt-prize-breakdown__label-break">winners</span></th>
+                <th scope="col" role="columnheader">Prize per <span class="lt-prize-breakdown__label-break">winner</span></th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup" data-prize-rows>
+              <tr role="row"><th scope="row" role="rowheader">Match 6</th><td role="cell">0</td><td role="cell">Rollover</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Match 5</th><td role="cell">9</td><td role="cell">Rs 62,000</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Match 4</th><td role="cell">412</td><td role="cell">Rs 1,150</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Match 3</th><td role="cell">7,204</td><td role="cell">Rs 150</td></tr>
+            </tbody>
+          </table>
+          <p class="lt-visually-hidden" data-prize-status role="status"></p>
+        </section>
+      </section>
+
+      <article class="lt-draw-history" id="past-draws" data-draw-history data-page-size="5" aria-labelledby="past-draws-title" tabindex="-1">
+        <header class="lt-draw-history__head">
+          <h2 class="lt-draw-history__title" id="past-draws-title">Past draws</h2>
+          <div class="results-range">
+            <div class="lt-field lt-draw-calendar lt-draw-calendar--range" data-lt-date data-today="2026-12-05" data-min="2026-09-30" data-max="2026-12-05" data-calendar-label="Select a date range">
+              <div class="lt-field__anchor">
+                <button class="lt-button lt-button--outline lt-button--medium lt-button--pill" type="button" id="result-history-range" data-date-trigger>
+                  <span class="lt-button__label" data-range-label>Choose date range</span>
+                  <img class="lt-button__icon" src="../icons/chevron-down.svg" width="16" height="16" alt="">
+                  <span data-date-text hidden></span><span data-date-text hidden></span>
+                </button>
+              </div>
+              <input type="hidden" data-date-value aria-label="Start date">
+              <input type="hidden" data-date-value aria-label="End date">
+            </div>
+            <button class="lt-button lt-button--link lt-button--small" type="button" data-history-clear hidden><span class="lt-button__label">Clear dates</span></button>
+          </div>
+        </header>
+        <fieldset class="lt-tablist lt-tablist--pill lt-draw-filters" aria-label="Filter past draws by game">
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="" data-history-filter checked>All games</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="loto" data-history-filter>Loto</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="loto-plus" data-history-filter>Loto Plus</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="loto-vert" data-history-filter>Loto Vert</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="hot-picks" data-history-filter>Hot Picks</label>
+        </fieldset>
+        <div class="lt-draw-history__months" data-history-list aria-live="polite"></div>
+        <p class="results-empty" data-history-empty role="status" hidden>No draws match these filters. Try another game or date range.</p>
+        <div data-history-pager></div>
+        <noscript><p>Enable JavaScript to browse and filter past draws.</p></noscript>
+
+        <template data-history-pagination>
+          <nav class="lt-pagination lt-draw-history__pager" aria-label="Past draws pagination" data-lt-pagination>
+            <span class="lt-pagination__summary" data-page-summary data-draw-summary-suffix=" past draws"></span>
+            <div class="lt-pagination__controls">
+              <button class="lt-button lt-button--icon lt-button--circle" type="button" data-page-action="previous" aria-label="Previous page">
+                <img class="lt-button__icon" src="../icons/chevron-left.svg" width="20" height="20" alt="">
+              </button>
+              <span class="lt-pagination__numbers" data-page-numbers></span>
+              <span class="lt-pagination__label" data-page-label></span>
+              <button class="lt-button lt-button--icon lt-button--circle" type="button" data-page-action="next" aria-label="Next page">
+                <img class="lt-button__icon" src="../icons/chevron-right.svg" width="20" height="20" alt="">
+              </button>
+            </div>
+          </nav>
+        </template>
+
+        <template data-history-row>
+          <article class="lt-history-card">
+            <header class="lt-history-card__identity">
+              <div class="lt-history-card__brand" aria-hidden="true">
+                <div class="lt-history-crest" data-loto-crest>
+                  <img src="../assets/draw-results/history-loto-background.svg" alt="">
+                  <img class="lt-history-crest__l" src="../assets/draw-results/history-loto-l.svg" alt="">
+                  <img class="lt-history-crest__t" src="../assets/draw-results/history-loto-t.svg" alt="">
+                  <img class="lt-history-crest__first-o" src="../assets/draw-results/history-loto-o1.svg" alt="">
+                  <img class="lt-history-crest__last-o" src="../assets/draw-results/history-loto-o2.svg" alt="">
+                </div>
+                <img data-history-logo alt="" hidden>
+              </div>
+              <div class="lt-history-card__date">
+                <h4 class="lt-history-card__game" data-history-game></h4>
+                <time></time>
+              </div>
+            </header>
+            <ul class="lt-number-balls lt-history-card__numbers" aria-label="Winning numbers" role="list"></ul>
+            <button class="lt-button lt-button--link lt-button--small results-view-draw" type="button" data-view-draw>
+              <span class="lt-button__label">View draw</span><img class="lt-button__icon" src="../icons/chevron-right.svg" width="16" height="16" alt="">
+            </button>
+          </article>
+        </template>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="results-footer">
+    <div class="results-wrap results-footer__layout">
+      <img src="../assets/navigation/lotto-wordmark.svg" width="97" height="30" alt="iLottery">
+      <p>Draws and prize amounts are for demonstration.</p>
+      <a class="lt-button lt-button--link" href="./index.html"><span class="lt-button__label">Demo index</span></a>
+    </div>
+  </footer>
+
+</body>
+</html>

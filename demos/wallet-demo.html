@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My wallet · iLottery Demo</title>
+  <link rel="stylesheet" href="../base-components/tokens.css">
+  <link rel="stylesheet" href="../base-components/buttons.css">
+  <link rel="stylesheet" href="../base-components/forms.css">
+  <link rel="stylesheet" href="../base-components/display.css">
+  <link rel="stylesheet" href="../base-components/navigation.css">
+  <link rel="stylesheet" href="../base-components/feedback.css">
+  <link rel="stylesheet" href="./wallet-demo.css">
+  <script src="../base-components/buttons.js" defer></script>
+  <script src="../base-components/navigation.js" defer></script>
+  <script src="../base-components/feedback.js" defer></script>
+  <script src="./wallet-demo-state.js" defer></script>
+  <script src="./wallet-demo.js" defer></script>
+</head>
+<body>
+  <header class="wallet-header">
+    <div class="wallet-shell wallet-header__inner">
+      <a class="lt-system-nav__logo" href="./index.html" aria-label="iLottery demo home"><img src="../assets/navigation/lotto-wordmark.svg" width="97" height="30" alt=""></a>
+      <button class="lt-button lt-button--text lt-button--medium wallet-fit-button" id="reset-demo" type="button">
+        <img class="lt-button__icon lt-button__icon--leading" src="../icons/refresh.svg" width="16" height="16" alt="">
+        <span class="lt-button__label">Reset demo</span>
+      </button>
+      <span class="lt-visually-hidden" id="reset-status" role="status"></span>
+    </div>
+  </header>
+
+  <main class="wallet-shell wallet-main">
+    <a class="lt-button lt-button--text lt-button--medium wallet-fit-button wallet-account-link" href="./account-demo.html">
+      <img class="lt-button__icon lt-button__icon--leading" src="../icons/chevron-left.svg" width="16" height="16" alt="">
+      <span class="lt-button__label">My account</span>
+    </a>
+    <div class="wallet-intro">
+      <div>
+        <h1>My wallet</h1>
+        <p>Add funds, withdraw to a saved account or check your transactions.</p>
+      </div>
+      <p class="wallet-demo-note"><img src="../icons/info.svg" width="16" height="16" alt=""> Demo with simulated funds</p>
+    </div>
+
+    <div class="wallet-grid">
+      <section class="wallet-balance" aria-labelledby="balance-title">
+        <div class="wallet-balance__main">
+          <span class="wallet-balance__icon"><img src="../icons/wallet.svg" width="24" height="24" alt=""></span>
+          <h2 id="balance-title">Available balance</h2>
+          <p class="wallet-balance__amount" id="available-balance">Rs 1,250.00</p>
+        </div>
+        <dl class="wallet-balance__breakdown">
+          <div><dt>Pending withdrawals</dt><dd id="pending-balance">Rs 800.00</dd></div>
+          <div><dt>Play-only bonus</dt><dd>Rs 65.00</dd></div>
+        </dl>
+      </section>
+
+      <section class="wallet-flow wallet-card lt-tabs" data-lt-tabs aria-label="Deposit and withdrawal">
+        <div class="wallet-flow__tabs">
+          <div class="lt-tablist lt-tablist--segment" role="tablist" aria-label="Transaction type">
+            <button class="lt-tab" type="button" role="tab" id="deposit-tab" aria-controls="deposit-panel" aria-selected="true">
+              <img src="../icons/deposit.svg" width="20" height="20" alt=""> Deposit
+            </button>
+            <button class="lt-tab" type="button" role="tab" id="withdraw-tab" aria-controls="withdraw-panel" aria-selected="false" tabindex="-1">
+              <img src="../icons/withdraw.svg" width="20" height="20" alt=""> Withdraw
+            </button>
+          </div>
+        </div>
+        <div class="lt-tabpanel wallet-flow__panel" role="tabpanel" id="deposit-panel" aria-labelledby="deposit-tab"></div>
+        <div class="lt-tabpanel wallet-flow__panel" role="tabpanel" id="withdraw-panel" aria-labelledby="withdraw-tab" hidden></div>
+      </section>
+
+      <section class="wallet-history wallet-card" aria-labelledby="history-title">
+        <h2 id="history-title">Recent activity</h2>
+        <ul class="wallet-history__list" id="wallet-history"></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="lt-feedback-dialog lt-modal" id="transaction-dialog" aria-labelledby="transaction-title">
+    <form class="lt-modal__layout" method="dialog">
+      <header class="lt-modal__header">
+        <img class="lt-feedback-icon" src="../icons/transaction-details.svg" width="24" height="24" alt="">
+        <h2 class="lt-modal__title" id="transaction-title">Transaction details</h2>
+      </header>
+      <div id="transaction-detail"></div>
+      <footer class="lt-feedback-actions">
+        <button class="lt-button lt-button--outline lt-button--medium" type="submit" autofocus><span class="lt-button__label">Close</span></button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

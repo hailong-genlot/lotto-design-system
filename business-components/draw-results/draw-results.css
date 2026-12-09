@@ -1,0 +1,373 @@
+.lt-draw-detail,
+.lt-draw-history,
+.lt-draw-summary,
+.lt-powerball-result,
+.lt-history-card {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  color: var(--lt-color-text-primary);
+  font: var(--lt-font-body-default);
+}
+
+:is(.lt-draw-detail, .lt-draw-history, .lt-draw-summary, .lt-powerball-result, .lt-history-card)
+  :where(h2, h3, h4, p, fieldset) { margin: 0; }
+
+:is(.lt-draw-detail, .lt-draw-history, .lt-draw-summary, .lt-powerball-result, .lt-history-card) [hidden],
+.lt-draw-detail [data-draw-status]:empty { display: none !important; }
+
+.lt-draw-detail {
+  display: grid;
+  gap: var(--lt-space-24);
+  padding: var(--lt-space-16);
+  border-radius: var(--lt-radius-16);
+  background: var(--lt-color-surface-default);
+}
+
+.lt-draw-detail__title { font: var(--lt-font-heading-h5); }
+
+.lt-draw-detail__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "previous date next" "numbers numbers numbers";
+  align-items: center;
+  gap: var(--lt-space-24) var(--lt-space-16);
+}
+
+.lt-draw-arrow {
+  --_lt-button-width: var(--lt-space-48);
+  --_lt-button-icon-small: 20px;
+}
+
+.lt-draw-arrow--previous { grid-area: previous; }
+.lt-draw-arrow--next { grid-area: next; }
+.lt-draw-arrow--previous img { rotate: 180deg; }
+
+.lt-draw-detail__date {
+  display: grid;
+  grid-area: date;
+  justify-items: center;
+  gap: var(--lt-space-08);
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.lt-draw-detail__date time { font: var(--lt-font-heading-h7); }
+.lt-draw-detail__draw { font: var(--lt-font-body-default-emphasis); }
+
+.lt-draw-detail__numbers {
+  grid-area: numbers;
+  justify-content: center;
+}
+.lt-draw-detail__numbers .lt-number-ball { --_lt-ball-font: var(--lt-font-heading-h7); }
+
+.lt-draw-calendar.lt-field { inline-size: auto; }
+.lt-draw-calendar .lt-field__popup { inline-size: min(320px, calc(100vw - 32px)); }
+.lt-draw-calendar--day .lt-field__popup { inset-inline: 50% auto; translate: -50%; }
+.lt-draw-calendar--range .lt-field__popup { inset-inline: auto 0; }
+.lt-draw-calendar .lt-button--calendar-day {
+  --_lt-button-width: 182px;
+  --_lt-button-height: var(--lt-space-48);
+  max-inline-size: 100%;
+}
+
+.lt-draw-calendar--range .lt-button {
+  --_lt-button-width: auto;
+  --_lt-button-border: var(--lt-color-border-default);
+}
+
+.lt-history-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lt-space-16);
+  padding: var(--lt-space-24);
+  border-radius: var(--lt-radius-16);
+  background: var(--lt-color-surface-default);
+}
+
+.lt-history-card__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--lt-space-16);
+  min-inline-size: 0;
+}
+
+.lt-history-card__brand {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+}
+
+.lt-history-crest { position: relative; inline-size: 56px; block-size: 47.5245px; }
+.lt-history-crest img { position: absolute; display: block; }
+.lt-history-crest__l { inset: 13.9px auto auto 8.2px; }
+.lt-history-crest__t { inset: 10.74px auto auto 32.54px; }
+.lt-history-crest__first-o { inset: 20.93px auto auto 21.99px; }
+.lt-history-crest__last-o { inset: 20.93px auto auto 40.03px; }
+.lt-history-card__brand > img { display: block; max-inline-size: 100%; max-block-size: 100%; }
+
+.lt-history-card__date { display: grid; gap: var(--lt-space-08); }
+.lt-history-card__game { color: var(--lt-color-text-primary); font: var(--lt-font-body-medium-emphasis); }
+.lt-history-card time { color: var(--lt-color-text-secondary); }
+
+.lt-history-card__numbers {
+  flex-wrap: nowrap;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lt-history-card[data-game="loto"] .lt-number-ball {
+  --_lt-ball-fill: var(--lt-color-game-lotto-and-plus-ticket-background);
+  --_lt-ball-ink: var(--lt-color-game-lotto-and-plus-number-text);
+  --_lt-ball-font: var(--lt-font-body-medium-emphasis);
+}
+
+.lt-draw-history { display: grid; gap: var(--lt-space-16); padding-block: var(--lt-space-16); }
+
+.lt-draw-history__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  row-gap: var(--lt-space-08);
+}
+
+.lt-draw-history__title { color: var(--lt-color-text-primary); font: var(--lt-font-heading-h5); }
+.lt-draw-history__months { display: grid; gap: var(--lt-space-24); }
+.lt-draw-history__month { display: grid; gap: var(--lt-space-12); }
+.lt-draw-history__month h3 { color: var(--lt-color-text-primary); font: var(--lt-font-heading-h7); }
+.lt-draw-history__cards { display: grid; gap: var(--lt-space-12); }
+
+.lt-draw-filters.lt-tablist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lt-space-08);
+  padding: 0;
+  border: 0;
+}
+
+.lt-draw-choice.lt-tab {
+  position: relative;
+  inline-size: auto;
+  min-inline-size: 0;
+  border-radius: var(--lt-radius-full);
+}
+
+.lt-draw-choice:has(:checked) {
+  background: var(--lt-color-action-primary-default);
+  color: var(--lt-color-text-inverse);
+  font: var(--lt-font-body-default-emphasis);
+}
+
+.lt-draw-choice:not(:has(:checked)):hover { background: var(--lt-color-surface-hover); }
+.lt-draw-choice:has(:focus-visible) { outline: 2px solid var(--lt-color-border-focus); outline-offset: -2px; }
+
+.lt-draw-history__pager.lt-pagination { inline-size: 100%; justify-content: center; }
+.lt-draw-history__pager .lt-pagination__summary,
+.lt-draw-history__pager .lt-pagination__numbers { display: none; }
+.lt-draw-history__pager .lt-pagination__summary::after { content: attr(data-draw-summary-suffix); }
+.lt-draw-history__pager .lt-pagination__label { font: var(--lt-font-body-small-emphasis); }
+.lt-draw-history__pager .lt-button { --_lt-button-width: 36px; }
+
+.lt-draw-summary {
+  display: grid;
+  grid-template-areas: "overview" "game" "numbers" "last" "actions";
+  gap: var(--lt-space-16);
+  padding: var(--lt-space-16);
+  border-radius: var(--lt-radius-24);
+  background: var(--lt-color-surface-default);
+  box-shadow: var(--lt-shadow-overlay);
+}
+
+.lt-draw-summary__overview {
+  display: flex;
+  grid-area: overview;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lt-space-12);
+}
+
+.lt-draw-summary__title { font: var(--lt-font-heading-h5); }
+.lt-draw-summary time { color: var(--lt-color-text-secondary); }
+.lt-draw-summary__game { display: grid; grid-area: game; gap: var(--lt-space-12); min-inline-size: 0; }
+
+.lt-draw-summary__choices.lt-tablist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  overflow: visible;
+  padding: var(--lt-space-04);
+  border: 0;
+  border-radius: var(--lt-radius-24);
+  background: var(--lt-color-surface-page);
+}
+
+.lt-draw-summary__choices .lt-tab { block-size: var(--lt-space-32); padding-inline: var(--lt-space-04); }
+.lt-draw-summary__meta { display: flex; align-items: center; gap: var(--lt-space-16); }
+.lt-draw-summary__logo {
+  display: grid;
+  flex: 0 0 104px;
+  place-items: center;
+  block-size: 56px;
+}
+.lt-draw-summary__logo img { display: block; max-inline-size: 100%; max-block-size: 100%; }
+.lt-draw-summary__record { display: grid; gap: var(--lt-space-04); }
+.lt-draw-summary__record p { font: var(--lt-font-body-default-emphasis); }
+.lt-draw-summary__record time { font: var(--lt-font-body-small); }
+.lt-draw-summary__numbers { grid-area: numbers; justify-content: center; }
+.lt-draw-summary__divider { margin: 0; border: 0; block-size: 1px; background: var(--lt-color-border-default); }
+.lt-draw-summary__divider--first { display: none; grid-area: first; }
+.lt-draw-summary__divider--last { grid-area: last; }
+.lt-draw-summary__actions { display: grid; grid-area: actions; justify-items: center; gap: var(--lt-space-08); }
+.lt-draw-summary__actions .lt-button--solid { --_lt-button-width: 100%; }
+.lt-draw-summary__actions .lt-button--link { --_lt-button-width: auto; }
+
+.lt-powerball-result {
+  --_lt-powerball-brand: #00007b;
+  display: grid;
+  gap: var(--lt-space-04);
+  inline-size: 100%;
+  padding: var(--lt-space-08);
+  border-radius: 22px;
+  background: var(--lt-color-surface-default);
+  box-shadow: var(--lt-shadow-overlay);
+}
+
+.lt-powerball-result__draw {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--lt-space-12);
+  min-inline-size: 0;
+  padding: var(--lt-space-12) var(--lt-space-16) var(--lt-space-16);
+}
+
+.lt-powerball-result__logo { display: block; inline-size: 136px; block-size: auto; }
+.lt-powerball-result__outcome { display: grid; justify-items: center; gap: var(--lt-space-06); }
+.lt-powerball-result__label { color: var(--lt-color-text-primary); font: var(--lt-font-body-small); }
+.lt-powerball-result__numbers { justify-content: center; gap: var(--lt-space-06); }
+.lt-powerball-result__numbers .lt-number-ball {
+  --_lt-ball-size: 36px;
+  --_lt-ball-font: var(--lt-font-body-medium-emphasis);
+  --_lt-ball-fill: #000000;
+  --_lt-ball-ink: var(--lt-color-text-inverse);
+}
+
+.lt-powerball-result__numbers .lt-powerball-result__bonus {
+  position: relative;
+  background: linear-gradient(197.2815deg, #21081f 10.169%, #510b20 51.695%, #a80e0b 94.915%);
+}
+
+.lt-powerball-result__badge { position: absolute; inset: -4px auto auto 26px; display: block; }
+.lt-powerball-result__badge img { display: block; }
+
+.lt-powerball-result__actions {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 14px var(--lt-space-12);
+  border-radius: var(--lt-radius-16);
+  background: var(--_lt-powerball-brand);
+  color: var(--lt-color-text-inverse);
+  text-align: center;
+}
+.lt-powerball-result__actions p { font: var(--lt-font-body-default-emphasis); }
+.lt-powerball-result__actions .lt-button {
+  --_lt-button-width: 152px;
+  --_lt-button-font: var(--lt-font-body-default-emphasis);
+}
+.lt-powerball-result__actions .lt-button:not([aria-disabled="true"]) {
+  --_lt-button-fill: transparent;
+  --_lt-button-ink: var(--lt-color-text-inverse);
+  --_lt-button-border: var(--lt-color-text-inverse);
+}
+.lt-powerball-result__actions .lt-button::after { border-width: 2px; }
+
+@media (width < 768px) {
+  .lt-draw-detail__body { column-gap: var(--lt-space-08); }
+  .lt-draw-calendar--day { max-inline-size: 100%; }
+  .lt-draw-calendar--range .lt-field__popup { max-inline-size: calc(100vw - 32px); }
+  .lt-draw-summary__choices .lt-tab { font-size: clamp(11px, 3.73vw, 14px); }
+  .lt-draw-summary__choices .lt-tab:has(:checked) { font-size: var(--lt-font-size-16); }
+}
+
+@media (min-width: 375px) {
+  .lt-history-card__date time { white-space: nowrap; }
+}
+
+@media (min-width: 768px) {
+  .lt-draw-history { gap: var(--lt-space-24); }
+  .lt-draw-history__head { gap: var(--lt-space-24); }
+  .lt-draw-history__title { font: var(--lt-font-heading-h4); font-weight: 800; }
+  .lt-draw-history__month, .lt-draw-history__cards { gap: var(--lt-space-16); }
+  .lt-draw-filters.lt-tablist { display: flex; flex-wrap: wrap; }
+  .lt-draw-history__pager .lt-pagination__summary,
+  .lt-draw-history__pager .lt-pagination__numbers { display: flex; }
+  .lt-draw-history__pager .lt-pagination__label { display: none; }
+  .lt-draw-summary {
+    grid-template-areas: "overview game" "first first" "numbers actions";
+    grid-template-columns: minmax(0, 1fr) 224px;
+    padding: var(--lt-space-24);
+  }
+  .lt-draw-summary__overview { display: grid; align-content: center; justify-content: start; gap: var(--lt-space-08); }
+  .lt-draw-summary__game { inline-size: 320px; justify-self: end; }
+  .lt-draw-summary__numbers { justify-self: start; }
+  .lt-draw-summary__numbers .lt-number-ball { --_lt-ball-size: 56px; }
+  .lt-draw-summary__actions { inline-size: 224px; }
+  .lt-draw-summary__divider--first { display: block; }
+  .lt-draw-summary__divider--last { display: none; }
+  .lt-powerball-result {
+    grid-template-columns: minmax(0, 401fr) minmax(0, 287fr);
+    gap: 0;
+    inline-size: min(100%, 704px);
+    min-block-size: 176px;
+  }
+  .lt-powerball-result__draw { justify-items: start; padding: var(--lt-space-16); }
+  .lt-powerball-result__logo { inline-size: 152px; }
+  .lt-powerball-result__outcome { justify-items: start; }
+  .lt-powerball-result__label { font: var(--lt-font-body-default); }
+  .lt-powerball-result__numbers { gap: var(--lt-space-04); }
+  .lt-powerball-result__numbers .lt-number-ball { --_lt-ball-size: 44px; --_lt-ball-font: var(--lt-font-heading-h7); }
+  .lt-powerball-result__badge { inset: -6px auto auto 31px; }
+  .lt-powerball-result__actions { gap: 20px; }
+  .lt-powerball-result__actions p { font: var(--lt-font-body-medium-emphasis); }
+  .lt-powerball-result__actions .lt-button { --_lt-button-width: 149px; }
+}
+
+@media (min-width: 1024px) {
+  .lt-draw-detail { padding: var(--lt-space-24); }
+  .lt-draw-detail__title { font: var(--lt-font-heading-h4); }
+  .lt-draw-detail__body {
+    display: flex;
+    justify-content: space-between;
+    min-block-size: 160px;
+    gap: var(--lt-space-24);
+  }
+  .lt-draw-detail__date { inline-size: 216px; justify-items: start; gap: var(--lt-space-12); text-align: start; }
+  .lt-draw-detail__date time { font: var(--lt-font-heading-h6); }
+  .lt-draw-detail__numbers { gap: var(--lt-space-12); }
+  .lt-draw-detail__numbers .lt-number-ball { --_lt-ball-size: var(--lt-space-64); --_lt-ball-font: var(--lt-font-heading-h5); }
+  .lt-powerball-result { grid-template-columns: minmax(0, 361fr) minmax(0, 263fr); inline-size: min(100%, 640px); }
+}
+
+@media (min-width: 1440px) {
+  .lt-draw-detail { padding: var(--lt-space-32); gap: var(--lt-space-32); }
+  .lt-draw-detail__body { min-block-size: 184px; }
+  .lt-draw-detail__numbers .lt-number-ball { --_lt-ball-size: 76px; --_lt-ball-font: var(--lt-font-heading-h4); }
+  .lt-draw-summary {
+    grid-template-areas: "overview first game numbers last actions";
+    grid-template-columns: max-content 1px 260px minmax(0, 1fr) 1px 212px;
+    align-items: center;
+  }
+  .lt-draw-summary__game { inline-size: 100%; }
+  .lt-draw-summary__numbers { justify-self: center; }
+  .lt-draw-summary__actions { inline-size: 100%; }
+  .lt-draw-summary__divider { display: block; block-size: 88px; inline-size: 1px; }
+  .lt-powerball-result { grid-template-columns: minmax(0, 341fr) minmax(0, 243fr); inline-size: min(100%, 600px); }
+}

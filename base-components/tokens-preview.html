@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iLottery Design Token 检查</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="../preview.css">
+  <script src="./tokens-preview.js" defer></script>
+  <style>
+    .token-catalogue { max-inline-size: 80rem; }
+    .token-catalogue h1 { margin-block-end: var(--lt-space-12); }
+    .token-catalogue h2 { margin: 0 0 var(--lt-space-12); font: var(--lt-font-heading-h6); }
+    .token-catalogue h3 { margin: 0 0 var(--lt-space-12); font: var(--lt-font-body-default-emphasis); }
+    .token-catalogue section { margin-block-start: var(--lt-space-32); }
+    .token-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--lt-space-04) var(--lt-space-16);
+      margin: 0 0 var(--lt-space-16);
+      color: var(--lt-color-text-secondary);
+      font: var(--lt-font-body-small);
+    }
+    #result[data-status="pass"] { color: var(--lt-color-feedback-success-foreground); }
+    #result[data-status="fail"] { color: var(--lt-color-feedback-error-foreground); }
+    .token-nav { display: flex; flex-wrap: wrap; gap: var(--lt-space-08) var(--lt-space-16); }
+    .token-nav a { color: var(--lt-color-action-primary-default); font: var(--lt-font-body-small-emphasis); }
+    .token-nav a:focus-visible, .token-catalogue summary:focus-visible {
+      outline: 2px solid var(--lt-color-border-focus);
+      outline-offset: 2px;
+    }
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+      gap: var(--lt-space-12);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .token-grid--type { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+    .token-grid--icons { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); }
+    .color-groups,
+    .color-column,
+    .type-groups { display: grid; align-content: start; gap: var(--lt-space-24); }
+    .token-catalogue .color-group { margin: 0; }
+    @media (min-width: 56rem) {
+      .color-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      .color-group--wide { grid-column: 1 / -1; }
+    }
+    .token-item {
+      display: grid;
+      align-content: start;
+      gap: var(--lt-space-08);
+      min-inline-size: 0;
+      padding: var(--lt-space-12);
+      border: 1px solid var(--lt-color-border-muted);
+      border-radius: var(--lt-radius-08);
+      background: var(--lt-color-surface-default);
+    }
+    .token-item code { color: var(--lt-color-text-primary); font-size: var(--lt-font-size-12); overflow-wrap: anywhere; }
+    .token-style-name { font: var(--lt-font-body-small-emphasis); overflow-wrap: anywhere; }
+    .token-value { color: var(--lt-color-text-secondary); font: var(--lt-font-body-caption); overflow-wrap: anywhere; }
+    .token-catalogue details { margin-block-start: var(--lt-space-16); }
+    .token-catalogue details .token-grid { margin-block-start: var(--lt-space-12); }
+    .token-catalogue summary { inline-size: fit-content; cursor: pointer; font: var(--lt-font-body-small-emphasis); }
+    .token-sample--color {
+      display: block;
+      box-sizing: border-box;
+      block-size: var(--lt-space-48);
+      overflow: hidden;
+      border: 1px solid var(--lt-color-border-muted);
+      border-radius: var(--lt-radius-04);
+      background: repeating-conic-gradient(var(--lt-color-surface-muted) 0% 25%, var(--lt-color-surface-default) 0% 50%) 0 / 16px 16px;
+    }
+    .token-sample--color::after { content: ""; display: block; block-size: 100%; background: var(--sample-token); }
+    .token-sample--font { display: block; font: var(--sample-token); overflow-wrap: anywhere; }
+    .token-sample--space {
+      display: block;
+      block-size: var(--lt-space-12);
+      inline-size: var(--sample-token);
+      background: var(--lt-color-action-primary-default);
+    }
+    .token-sample--radius, .token-sample--shadow {
+      display: block;
+      box-sizing: border-box;
+      inline-size: var(--lt-space-64);
+      block-size: var(--lt-space-40);
+      margin: var(--lt-space-08) var(--lt-space-12);
+      background: var(--lt-color-surface-default);
+      border: 1px solid var(--lt-color-border-default);
+    }
+    .token-sample--radius { border-radius: var(--sample-token); background: var(--lt-color-action-subtle-default); }
+    .token-sample--shadow { border-radius: var(--lt-radius-08); box-shadow: var(--sample-token); }
+    .token-item--icon { justify-items: center; align-content: center; text-align: center; }
+    .token-test-probe {
+      position: absolute;
+      inset: 0 auto auto 0;
+      visibility: hidden;
+      display: flex;
+      gap: var(--lt-space-08);
+      padding: var(--lt-space-16);
+      border: 1px solid var(--lt-color-border-default);
+      border-radius: var(--lt-radius-08);
+      background: var(--lt-color-surface-default);
+      color: var(--lt-color-text-primary);
+      box-shadow: var(--lt-shadow-raised);
+      font: var(--lt-font-body-medium-emphasis);
+    }
+  </style>
+</head>
+<body class="preview-home">
+  <main class="preview-home__main token-catalogue">
+    <a class="preview-back" href="../index.html"><img src="../icons/chevron-left.svg" width="16" height="16" alt="">检查首页</a>
+    <h1>iLottery Design Token</h1>
+    <div class="token-summary">
+      <span id="catalogue-count">正在读取 Token</span>
+      <output id="result" role="status">正在检查加载状态</output>
+    </div>
+    <nav class="token-nav" aria-label="Token 分类">
+      <a href="#colors">颜色</a><a href="#typography">排版</a><a href="#spacing">间距</a>
+      <a href="#radii">圆角</a><a href="#shadows">阴影</a><a href="#icons">SVG 图标</a>
+    </nav>
+
+    <section id="colors" aria-labelledby="colors-title">
+      <h2 id="colors-title">颜色</h2>
+      <div class="color-groups">
+        <section class="color-group" aria-labelledby="action-colors-title">
+          <h3 id="action-colors-title">操作色</h3>
+          <ul class="token-grid" id="action-colors"></ul>
+        </section>
+        <section class="color-group" aria-labelledby="text-colors-title">
+          <h3 id="text-colors-title">文字色</h3>
+          <ul class="token-grid" id="text-colors"></ul>
+        </section>
+        <section class="color-group" aria-labelledby="surface-colors-title">
+          <h3 id="surface-colors-title">表面色</h3>
+          <ul class="token-grid" id="surface-colors"></ul>
+        </section>
+        <div class="color-column">
+          <section class="color-group" aria-labelledby="border-colors-title">
+            <h3 id="border-colors-title">边框色</h3>
+            <ul class="token-grid" id="border-colors"></ul>
+          </section>
+          <section class="color-group" aria-labelledby="mask-colors-title">
+            <h3 id="mask-colors-title">遮罩色</h3>
+            <ul class="token-grid" id="mask-colors"></ul>
+          </section>
+        </div>
+        <section class="color-group color-group--wide" aria-labelledby="feedback-colors-title">
+          <h3 id="feedback-colors-title">功能色</h3>
+          <ul class="token-grid" id="feedback-colors"></ul>
+        </section>
+        <section class="color-group color-group--wide" aria-labelledby="game-colors-title">
+          <h3 id="game-colors-title">游戏色</h3>
+          <ul class="token-grid" id="game-colors"></ul>
+        </section>
+        <section class="color-group color-group--wide" aria-labelledby="brand-colors-title">
+          <h3 id="brand-colors-title">业务组件品牌用色</h3>
+          <ul class="token-grid" id="brand-colors"></ul>
+        </section>
+      </div>
+    </section>
+    <section id="typography" aria-labelledby="typography-title">
+      <h2 id="typography-title">排版</h2>
+      <div class="type-groups">
+        <div>
+          <h3 id="heading-styles-title">标题</h3>
+          <ul class="token-grid token-grid--type" id="heading-styles" aria-labelledby="heading-styles-title"></ul>
+        </div>
+        <div>
+          <h3 id="body-styles-title">正文</h3>
+          <ul class="token-grid token-grid--type" id="body-styles" aria-labelledby="body-styles-title"></ul>
+        </div>
+        <div>
+          <h3 id="data-styles-title">数据</h3>
+          <ul class="token-grid token-grid--type" id="data-styles" aria-labelledby="data-styles-title"></ul>
+        </div>
+      </div>
+      <details>
+        <summary>字体、字号、行高与字重</summary>
+        <ul class="token-grid" id="font-values"></ul>
+      </details>
+    </section>
+    <section id="spacing" aria-labelledby="spacing-title">
+      <h2 id="spacing-title">间距</h2>
+      <ul class="token-grid" id="space-values"></ul>
+    </section>
+    <section id="radii" aria-labelledby="radii-title">
+      <h2 id="radii-title">圆角</h2>
+      <ul class="token-grid" id="radius-values"></ul>
+    </section>
+    <section id="shadows" aria-labelledby="shadows-title">
+      <h2 id="shadows-title">阴影</h2>
+      <ul class="token-grid" id="shadow-values"></ul>
+    </section>
+    <section id="icons" aria-labelledby="icons-title">
+      <h2 id="icons-title">SVG 图标</h2>
+      <ul class="token-grid token-grid--icons" id="icon-values"></ul>
+    </section>
+    <div class="token-test-probe" id="token-test-probe" aria-hidden="true" lang="en">Search</div>
+  </main>
+</body>
+</html>

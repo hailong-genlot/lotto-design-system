@@ -1,0 +1,53 @@
+.lt-number-ball {
+  --_lt-ball-size: 44px;
+  --_lt-ball-font: var(--lt-font-body-default-emphasis);
+  --_lt-ball-fill: var(--lt-color-surface-muted);
+  --_lt-ball-ink: var(--lt-color-text-primary);
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--_lt-ball-size);
+  block-size: var(--_lt-ball-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--lt-radius-full);
+  background: var(--_lt-ball-fill);
+  color: var(--_lt-ball-ink);
+  font: var(--_lt-ball-font);
+  white-space: nowrap;
+}
+
+.lt-number-ball--compact {
+  --_lt-ball-size: var(--lt-space-32);
+  --_lt-ball-font: var(--lt-font-body-small-emphasis);
+}
+
+.lt-number-ball:is([aria-pressed="true"], [data-state="selected"]) {
+  --_lt-ball-fill: var(--lt-color-action-primary-default);
+  --_lt-ball-ink: var(--lt-color-text-inverse);
+}
+
+.lt-number-ball[data-state="drawn"] {
+  --_lt-ball-fill: var(--lt-color-action-subtle-default);
+  --_lt-ball-ink: var(--lt-color-action-primary-default);
+}
+
+.lt-number-ball:is(:disabled, [data-state="disabled"]) {
+  --_lt-ball-fill: var(--lt-color-surface-disabled);
+  --_lt-ball-ink: var(--lt-color-text-disabled);
+}
+
+button.lt-number-ball:not(:disabled) { cursor: pointer; }
+button.lt-number-ball:focus-visible { outline: 2px solid var(--lt-color-border-focus); outline-offset: 2px; }
+
+.lt-number-balls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lt-space-08);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

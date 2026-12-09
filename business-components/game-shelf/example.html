@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>游戏货架组件 · iLottery</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../base-components/buttons.css">
+  <link rel="stylesheet" href="../../base-components/forms.css">
+  <link rel="stylesheet" href="../../base-components/display.css">
+  <link rel="stylesheet" href="./game-shelf.css">
+  <link rel="stylesheet" href="./example.css">
+  <script src="../../base-components/buttons.js" defer></script>
+  <script src="../../base-components/forms.js" defer></script>
+  <script src="./game-shelf.js" defer></script>
+  <script src="./example.js" defer></script>
+</head>
+<body class="shelf-demo">
+  <main class="shelf-demo__main">
+    <header class="shelf-demo__header">
+      <a href="../../index.html">返回组件检查</a>
+      <h1>游戏货架组件</h1>
+      <nav aria-label="货架示例">
+        <a href="#draw-grid">开奖游戏网格</a>
+        <a href="#focus-carousel">开奖游戏轮播</a>
+        <a href="#instant-catalog">即开游戏目录</a>
+        <a href="#instant-results">即开游戏结果</a>
+        <a href="#game-details">玩法详情网格</a>
+        <a href="#featured">即开游戏推荐</a>
+      </nav>
+      <div class="shelf-demo__options">
+        <label for="demo-interval">推荐轮播间隔（毫秒）</label>
+        <input id="demo-interval" type="number" min="1" max="2147483647" step="1">
+        <button type="button" id="demo-apply">应用</button>
+        <span>留空时使用手动切换。</span>
+      </div>
+      <p id="demo-action" role="status" tabindex="-1">业务入口的示例反馈会显示在这里。</p>
+    </header>
+
+    <section id="draw-grid" class="lt-game-shelf lt-game-shelf--draw-grid" aria-labelledby="draw-heading" lang="en">
+      <header class="lt-game-shelf__header">
+        <h2 id="draw-heading" class="lt-game-shelf__heading">Discover all games</h2>
+        <a href="#game-details" class="lt-button lt-button--link lt-game-shelf__more-link"><span class="lt-button__label">See all games</span></a>
+      </header>
+      <div class="lt-game-shelf__grid">
+        <article class="lt-game-card">
+          <p class="lt-game-card__schedule">Draw schedule</p>
+          <img class="lt-game-card__logo" src="../../assets/game-shelf/loto.svg" width="120" alt="Loto">
+          <div class="lt-game-card__prize">
+            <p class="lt-game-card__amount">$ 50M</p>
+            <p class="lt-game-card__prize-label">Must Be Won!</p>
+          </div>
+          <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse" data-demo-action="Loto · Play now · 1"><span class="lt-button__label">Play now</span></a>
+        </article>
+        <article class="lt-game-card">
+          <p class="lt-game-card__schedule">Draw schedule</p>
+          <img class="lt-game-card__logo" src="../../assets/game-shelf/loto.svg" width="120" alt="Loto">
+          <div class="lt-game-card__prize">
+            <p class="lt-game-card__amount">$ 50M</p>
+            <p class="lt-game-card__prize-label">Must Be Won!</p>
+          </div>
+          <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse" data-demo-action="Loto · Play now · 2"><span class="lt-button__label">Play now</span></a>
+        </article>
+        <article class="lt-game-card">
+          <p class="lt-game-card__schedule">Draw schedule</p>
+          <img class="lt-game-card__logo" src="../../assets/game-shelf/loto.svg" width="120" alt="Loto">
+          <div class="lt-game-card__prize">
+            <p class="lt-game-card__amount">$ 50M</p>
+            <p class="lt-game-card__prize-label">Must Be Won!</p>
+          </div>
+          <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse" data-demo-action="Loto · Play now · 3"><span class="lt-button__label">Play now</span></a>
+        </article>
+        <article class="lt-game-card">
+          <p class="lt-game-card__schedule">Draw schedule</p>
+          <img class="lt-game-card__logo" src="../../assets/game-shelf/loto.svg" width="120" alt="Loto">
+          <div class="lt-game-card__prize">
+            <p class="lt-game-card__amount">$ 50M</p>
+            <p class="lt-game-card__prize-label">Must Be Won!</p>
+          </div>
+          <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse" data-demo-action="Loto · Play now · 4"><span class="lt-button__label">Play now</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="focus-carousel" class="lt-game-shelf lt-game-shelf--focus" data-lt-shelf-carousel data-shelf-index="2" aria-labelledby="focus-heading" lang="en">
+      <header class="lt-game-shelf__header">
+        <h2 id="focus-heading" class="lt-game-shelf__heading">Discover all games</h2>
+        <a href="#game-details" class="lt-button lt-button--link lt-game-shelf__more-link"><span class="lt-button__label">See all games</span><img class="lt-button__icon" src="../../icons/arrow-right.svg" width="16" height="16" alt=""></a>
+      </header>
+      <div class="lt-game-shelf__viewport">
+        <div class="lt-game-shelf__track" data-shelf-track>
+          <article class="lt-game-card" data-shelf-slide data-shelf-label="Loto · 1" hidden>
+            <p class="lt-game-card__schedule">Draw schedule</p>
+            <img class="lt-game-card__logo" src="../../assets/game-shelf/loto.svg" width="120" alt="Loto">
+            <img class="lt-game-card__logo lt-game-card__focus-logo" src="../../assets/game-shelf/loto-focused.svg" alt="Loto">
+            <div class="lt-game-card__prize">
+              <p class="lt-game-card__amount">$ 50M</p>
+              <p class="lt-game-card__prize-label">Must Be Won!</p>
+            </div>
+            <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse" data-demo-action="Loto · Play now · 1"><span class="lt-button__label">Play now</span></a>
+          </article>
+          <article class="lt-game-card" data-shelf-slide data-shelf-label="Loto · 2" data-shelf-active>
+            <p class="lt-game-card__schedule">Draw schedule</p>
+            <img class="lt-game-card__logo" src="../../assets/game-shelf/loto.svg" width="120" alt="Loto">
+            <img class="lt-game-card__logo lt-game-card__focus-logo" src="../../assets/game-shelf/loto-focused.svg" alt="Loto">
+            <div class="lt-game-card__prize">
+              <p class="lt-game-card__amount">$ 50M</p>
+              <p class="lt-game-card__prize-label">Must Be Won!</p>
+            </div>
+            <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse" data-demo-action="Loto · Play now · 2"><span class="lt-button__label">Play now</span></a>
+          </article>
+          <article class="lt-game-card" data-shelf-slide data-shelf-label="Loto · 3" hidden>
+            <p class="lt-game-card__schedule">Draw schedule</p>
+            <img class="lt-game-card__logo" src="../../assets/game-shelf/loto.svg" width="120" alt="Loto">
+            <img class="lt-game-card__logo lt-game-card__focus-logo" src="../../assets/game-shelf/loto-focused.svg" alt="Loto">
+            <div class="lt-game-card__prize">
+              <p class="lt-game-card__amount">$ 50M</p>
+              <p class="lt-game-card__prize-label">Must Be Won!</p>
+            </div>
+            <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse" data-demo-action="Loto · Play now · 3"><span class="lt-button__label">Play now</span></a>
+          </article>
+        </div>
+        <div class="lt-game-shelf__overlay-controls" data-shelf-carousel-controls>
+          <button type="button" class="lt-button lt-button--icon lt-button--circle lt-game-shelf__round" data-shelf-step="-1" aria-label="Previous game"><img class="lt-button__icon lt-game-shelf__reverse" src="../../icons/arrow-right.svg" width="20" height="20" alt=""></button>
+          <button type="button" class="lt-button lt-button--icon lt-button--circle lt-game-shelf__round" data-shelf-step="1" aria-label="Next game"><img class="lt-button__icon" src="../../icons/arrow-right.svg" width="20" height="20" alt=""></button>
+        </div>
+      </div>
+      <div class="lt-game-shelf__dots" data-shelf-carousel-controls aria-label="Choose a game">
+        <button type="button" class="lt-game-shelf__dot" data-shelf-to="1" aria-label="Game 1"></button>
+        <button type="button" class="lt-game-shelf__dot" data-shelf-to="2" aria-label="Game 2" aria-current="true"></button>
+        <button type="button" class="lt-game-shelf__dot" data-shelf-to="3" aria-label="Game 3"></button>
+      </div>
+      <p class="lt-visually-hidden" data-shelf-carousel-status role="status"></p>
+    </section>
+
+    <section id="instant-catalog" class="lt-game-shelf lt-game-shelf--instant" data-lt-shelf-catalog aria-labelledby="instant-heading" lang="en">
+      <h2 id="instant-heading" class="lt-game-shelf__heading">Instant win games</h2>
+      <div class="lt-game-shelf__filters demo-filter-layout" role="group" aria-label="Game category">
+        <button type="button" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__filter" data-shelf-category="all" aria-pressed="true"><span class="lt-button__label">All games</span></button>
+        <button type="button" class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-game-shelf__filter" data-shelf-category="scratch" aria-pressed="false"><span class="lt-button__label">Scratch cards</span></button>
+        <button type="button" class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-game-shelf__filter demo-desktop-filter" data-shelf-category="match" aria-pressed="false"><span class="lt-button__label">Match &amp; reveal</span></button>
+        <button type="button" class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-game-shelf__filter demo-desktop-filter" data-shelf-category="arcade" aria-pressed="false"><span class="lt-button__label">Arcade</span></button>
+        <button type="button" class="lt-button lt-button--outline lt-button--medium lt-button--pill lt-game-shelf__filter demo-mobile-filter" data-shelf-category="scratch" aria-pressed="false"><span class="lt-button__label">Scratch cards</span></button>
+      </div>
+      <div class="lt-game-shelf__grid" id="catalog-games">
+        <article class="lt-instant-card" data-shelf-game-category="scratch">
+          <div class="lt-instant-card__media">
+            <img class="lt-instant-card__image" src="../../assets/game-shelf/flipping-fortunes.png" width="1774" height="887" alt="Flipping Fortunes">
+            <span class="lt-tag lt-instant-card__tag">New</span>
+          </div>
+          <div class="lt-instant-card__details">
+            <div class="lt-instant-card__info">
+              <h3 class="lt-instant-card__title">Game title Game title Game title</h3>
+              <div class="lt-instant-card__facts">
+                <p class="lt-instant-card__fact"><img class="lt-instant-card__gift" src="../../icons/gift.svg" width="20" height="20" alt=""> Up to {amount}</p>
+                <p class="lt-instant-card__fact"><img src="../../assets/game-shelf/odds.svg" width="20" height="20" alt=""> Odds: {ratio}</p>
+              </div>
+            </div>
+            <a href="#demo-action" class="lt-button lt-button--outline lt-button--pill lt-instant-card__action" data-demo-action="Flipping Fortunes · Play · 1"><span class="lt-button__label">$ 5 Play</span></a>
+          </div>
+        </article>
+        <article class="lt-instant-card" data-shelf-game-category="match">
+          <div class="lt-instant-card__media">
+            <img class="lt-instant-card__image" src="../../assets/game-shelf/flipping-fortunes.png" width="1774" height="887" alt="Flipping Fortunes">
+            <span class="lt-tag lt-instant-card__tag">New</span>
+          </div>
+          <div class="lt-instant-card__details">
+            <div class="lt-instant-card__info">
+              <h3 class="lt-instant-card__title">Game title Game title Game title</h3>
+              <div class="lt-instant-card__facts">
+                <p class="lt-instant-card__fact"><img class="lt-instant-card__gift" src="../../icons/gift.svg" width="20" height="20" alt=""> Up to {amount}</p>
+                <p class="lt-instant-card__fact"><img src="../../assets/game-shelf/odds.svg" width="20" height="20" alt=""> Odds: {ratio}</p>
+              </div>
+            </div>
+            <a href="#demo-action" class="lt-button lt-button--outline lt-button--pill lt-instant-card__action" data-demo-action="Flipping Fortunes · Play · 2"><span class="lt-button__label">$ 5 Play</span></a>
+          </div>
+        </article>
+        <article class="lt-instant-card" data-shelf-game-category="arcade">
+          <div class="lt-instant-card__media">
+            <img class="lt-instant-card__image" src="../../assets/game-shelf/flipping-fortunes.png" width="1774" height="887" alt="Flipping Fortunes">
+            <span class="lt-tag lt-instant-card__tag">New</span>
+          </div>
+          <div class="lt-instant-card__details">
+            <div class="lt-instant-card__info">
+              <h3 class="lt-instant-card__title">Game title Game title Game title</h3>
+              <div class="lt-instant-card__facts">
+                <p class="lt-instant-card__fact"><img class="lt-instant-card__gift" src="../../icons/gift.svg" width="20" height="20" alt=""> Up to {amount}</p>
+                <p class="lt-instant-card__fact"><img src="../../assets/game-shelf/odds.svg" width="20" height="20" alt=""> Odds: {ratio}</p>
+              </div>
+            </div>
+            <a href="#demo-action" class="lt-button lt-button--outline lt-button--pill lt-instant-card__action" data-demo-action="Flipping Fortunes · Play · 3"><span class="lt-button__label">$ 5 Play</span></a>
+          </div>
+        </article>
+        <article class="lt-instant-card" data-shelf-game-category="scratch">
+          <div class="lt-instant-card__media">
+            <img class="lt-instant-card__image" src="../../assets/game-shelf/flipping-fortunes.png" width="1774" height="887" alt="Flipping Fortunes">
+            <span class="lt-tag lt-instant-card__tag">New</span>
+          </div>
+          <div class="lt-instant-card__details">
+            <div class="lt-instant-card__info">
+              <h3 class="lt-instant-card__title">Game title Game title Game title</h3>
+              <div class="lt-instant-card__facts">
+                <p class="lt-instant-card__fact"><img class="lt-instant-card__gift" src="../../icons/gift.svg" width="20" height="20" alt=""> Up to {amount}</p>
+                <p class="lt-instant-card__fact"><img src="../../assets/game-shelf/odds.svg" width="20" height="20" alt=""> Odds: {ratio}</p>
+              </div>
+            </div>
+            <a href="#demo-action" class="lt-button lt-button--outline lt-button--pill lt-instant-card__action" data-demo-action="Flipping Fortunes · Play · 4"><span class="lt-button__label">$ 5 Play</span></a>
+          </div>
+        </article>
+        <article class="lt-instant-card demo-desktop-card" data-shelf-game-category="arcade">
+          <div class="lt-instant-card__media">
+            <img class="lt-instant-card__image" src="../../assets/game-shelf/flipping-fortunes.png" width="1774" height="887" alt="Flipping Fortunes">
+            <span class="lt-tag lt-instant-card__tag">New</span>
+          </div>
+          <div class="lt-instant-card__details">
+            <div class="lt-instant-card__info">
+              <h3 class="lt-instant-card__title">Game title Game title Game title</h3>
+              <div class="lt-instant-card__facts">
+                <p class="lt-instant-card__fact"><img class="lt-instant-card__gift" src="../../icons/gift.svg" width="20" height="20" alt=""> Up to {amount}</p>
+                <p class="lt-instant-card__fact"><img src="../../assets/game-shelf/odds.svg" width="20" height="20" alt=""> Odds: {ratio}</p>
+              </div>
+            </div>
+            <a href="#demo-action" class="lt-button lt-button--outline lt-button--pill lt-instant-card__action" data-demo-action="Flipping Fortunes · Play · 5"><span class="lt-button__label">$ 5 Play</span></a>
+          </div>
+        </article>
+      </div>
+      <p data-shelf-empty role="status" hidden>No games match this category.</p>
+    </section>
+
+    <section id="instant-results" class="lt-game-shelf lt-game-shelf--results" data-lt-shelf-results aria-labelledby="results-heading" lang="en">
+      <header class="lt-game-shelf__results-head">
+        <div class="lt-game-shelf__results-label">
+          <h2 id="results-heading" class="lt-game-shelf__heading" data-shelf-count="Showing {count} games" aria-live="polite">Showing 8 games</h2>
+          <button type="button" class="lt-button lt-button--link lt-game-shelf__clear" data-shelf-clear="Remove filters ({count})"><span class="lt-button__label">Remove filters (2)</span></button>
+        </div>
+        <div class="lt-field lt-game-shelf__sort" data-lt-select data-searchable="false">
+          <label for="game-sort" id="game-sort-label">Sort by</label>
+          <select id="game-sort" data-shelf-sort>
+            <option value="price-desc">Price (High to Low)</option>
+            <option value="price-asc">Price (Low to High)</option>
+          </select>
+        </div>
+      </header>
+      <div class="lt-game-shelf__grid" data-shelf-results>
+        <article class="lt-instant-tile" data-price="5" data-format="scratch" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 1">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$5</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-1" aria-label="More options for Stroke of Luck 1"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile" data-price="5" data-format="scratch" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 2">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$5</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-2" aria-label="More options for Stroke of Luck 2"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile" data-price="5" data-format="scratch" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 3">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$5</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-3" aria-label="More options for Stroke of Luck 3"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile" data-price="5" data-format="scratch" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 4">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$5</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-4" aria-label="More options for Stroke of Luck 4"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile demo-desktop-card" data-price="5" data-format="scratch" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 5">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$5</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-5" aria-label="More options for Stroke of Luck 5"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile demo-desktop-card" data-price="5" data-format="scratch" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 6">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$5</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-6" aria-label="More options for Stroke of Luck 6"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile demo-desktop-card" data-price="5" data-format="scratch" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 7">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$5</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-7" aria-label="More options for Stroke of Luck 7"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile demo-desktop-card" data-price="5" data-format="scratch" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 8">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$5</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-8" aria-label="More options for Stroke of Luck 8"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile" data-price="3" data-format="match" data-band="standard">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 9">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$3</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-9" aria-label="More options for Stroke of Luck 9"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+        <article class="lt-instant-tile" data-price="8" data-format="scratch" data-band="premium">
+          <div class="lt-instant-tile__media">
+            <a class="lt-instant-tile__artwork" href="#demo-action" data-demo-action="Stroke of Luck · 10">
+              <img class="lt-instant-tile__image lt-instant-tile__image--stroke-of-luck" src="../../assets/game-shelf/stroke-of-luck.png" width="2164" height="948" alt="Stroke of Luck">
+            </a>
+            <div class="lt-instant-tile__ribbon">
+              <img class="lt-instant-tile__fold-top" src="../../assets/game-shelf/ribbon-top-fold.svg" alt="">
+              <img class="lt-instant-tile__fold-left" src="../../assets/game-shelf/ribbon-left-fold.svg" alt="">
+              <img class="lt-instant-tile__ribbon-face" src="../../assets/game-shelf/ribbon.svg" alt="">
+              <span class="lt-instant-tile__ribbon-label">New</span>
+            </div>
+          </div>
+          <div class="lt-instant-tile__bar">
+            <p class="lt-instant-tile__price">$8</p>
+            <p class="lt-instant-tile__prize">Win up to {amount}</p>
+            <button type="button" class="lt-button lt-button--icon lt-button--plain lt-instant-tile__more" data-shelf-game-more="stroke-of-luck-10" aria-label="More options for Stroke of Luck 10"><img class="lt-button__icon" src="../../icons/more.svg" width="20" height="20" alt=""></button>
+          </div>
+        </article>
+      </div>
+      <p data-shelf-empty role="status" hidden>No games match these filters.</p>
+    </section>
+
+    <section id="game-details" class="lt-game-shelf lt-game-shelf--details" aria-label="All games" lang="en">
+      <div class="lt-game-shelf__grid">
+        <article class="lt-game-detail-card">
+          <div class="lt-game-detail-card__artwork">
+            <p class="lt-game-detail-card__schedule">This Wednesday</p>
+            <div class="lt-game-detail-card__logo"><img src="../../assets/game-shelf/loto-details.svg" width="120" height="58" alt=""></div>
+            <div class="lt-game-detail-card__prize">
+              <p class="lt-game-detail-card__amount">Rs 42M</p>
+              <p class="lt-game-detail-card__prize-label">Jackpot</p>
+            </div>
+          </div>
+          <div class="lt-game-detail-card__info">
+            <div class="lt-game-detail-card__summary">
+              <p class="lt-game-detail-card__type">Draw game</p>
+              <h3 class="lt-game-detail-card__title">Lotto</h3>
+              <p class="lt-game-detail-card__description">Mauritius’ favourite draw game. Pick 6 numbers from 1 to 40 for a chance to win life-changing prizes.</p>
+            </div>
+            <dl class="lt-game-detail-card__facts">
+              <div><dt>Next draw</dt><dd>Wednesday, 7:00 PM</dd></div>
+              <div><dt>Entry price</dt><dd>Rs 30</dd></div>
+              <div><dt>Draws</dt><dd>Wednesday &amp; Saturday</dd></div>
+            </dl>
+            <div class="lt-game-detail-card__actions lt-button-group">
+              <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill" data-demo-action="Lotto · Play Loto"><span class="lt-button__label">Play Loto</span></a>
+              <a href="#demo-action" class="lt-button lt-button--outline lt-button--medium lt-button--pill" data-demo-action="Lotto · Game details"><span class="lt-button__label">Game details</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="lt-game-detail-card lt-game-detail-card--vert">
+          <div class="lt-game-detail-card__artwork">
+            <p class="lt-game-detail-card__schedule">This Friday</p>
+            <div class="lt-game-detail-card__logo"><img src="../../assets/game-shelf/loto-vert.svg" width="176" alt=""></div>
+            <div class="lt-game-detail-card__prize">
+              <p class="lt-game-detail-card__amount">Rs 42M</p>
+              <p class="lt-game-detail-card__prize-label">Must Be Won!</p>
+            </div>
+          </div>
+          <div class="lt-game-detail-card__info">
+            <div class="lt-game-detail-card__summary">
+              <p class="lt-game-detail-card__type">Draw game</p>
+              <h3 class="lt-game-detail-card__title">Lotto Vert</h3>
+              <p class="lt-game-detail-card__description">Play Loto Vert for a more sustainable tomorrow and support environmental initiatives in Mauritius.</p>
+            </div>
+            <dl class="lt-game-detail-card__facts">
+              <div><dt>Next draw</dt><dd>Friday, 7:00 PM</dd></div>
+              <div><dt>Entry price</dt><dd>Rs 30</dd></div>
+              <div><dt>Draws</dt><dd>Tuesday &amp; Friday</dd></div>
+            </dl>
+            <div class="lt-game-detail-card__actions lt-button-group">
+              <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill" data-demo-action="Lotto Vert · Play Loto Vert"><span class="lt-button__label">Play Loto Vert</span></a>
+              <a href="#demo-action" class="lt-button lt-button--outline lt-button--medium lt-button--pill" data-demo-action="Lotto Vert · Game details"><span class="lt-button__label">Game details</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="lt-game-detail-card lt-game-detail-card--football">
+          <div class="lt-game-detail-card__artwork">
+            <p class="lt-game-detail-card__schedule">Play by 11:55pm This Monday</p>
+            <div class="lt-game-detail-card__logo"><img src="../../assets/game-shelf/football-pools.svg" height="64" alt=""></div>
+            <div class="lt-game-detail-card__prize">
+              <p class="lt-game-detail-card__amount">Rs 42M</p>
+              <p class="lt-game-detail-card__prize-label">Must Be Won!</p>
+            </div>
+          </div>
+          <div class="lt-game-detail-card__info">
+            <div class="lt-game-detail-card__summary">
+              <p class="lt-game-detail-card__type">Sports pool</p>
+              <h3 class="lt-game-detail-card__title">Football Pools</h3>
+              <p class="lt-game-detail-card__description">Predict selected football matches and win big. Explore multiple pools and prize tiers.</p>
+            </div>
+            <dl class="lt-game-detail-card__facts">
+              <div><dt>Next pool closes</dt><dd>Mon, 11:55 PM</dd></div>
+              <div><dt>Entry price</dt><dd>Rs 10</dd></div>
+              <div><dt>Prize tiers</dt><dd>Match &amp; win</dd></div>
+            </dl>
+            <div class="lt-game-detail-card__actions lt-button-group">
+              <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill" data-demo-action="Football Pools · Play Pools"><span class="lt-button__label">Play Pools</span></a>
+              <a href="#demo-action" class="lt-button lt-button--outline lt-button--medium lt-button--pill" data-demo-action="Football Pools · Game details"><span class="lt-button__label">Game details</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="lt-game-detail-card lt-game-detail-card--hot-picks">
+          <div class="lt-game-detail-card__artwork">
+            <p class="lt-game-detail-card__schedule">This Wednesday</p>
+            <div class="lt-game-detail-card__logo"><img src="../../assets/game-shelf/hot-picks.svg" height="64" alt=""></div>
+            <div class="lt-game-detail-card__prize">
+              <p class="lt-game-detail-card__amount">Rs 42M</p>
+              <p class="lt-game-detail-card__prize-label">Jackpot</p>
+            </div>
+          </div>
+          <div class="lt-game-detail-card__info">
+            <div class="lt-game-detail-card__summary">
+              <p class="lt-game-detail-card__type">Draw game</p>
+              <h3 class="lt-game-detail-card__title">Hot Picks</h3>
+              <p class="lt-game-detail-card__description">Pick more numbers. More ways to win! Choose up to 10 numbers from 1 to 50.</p>
+            </div>
+            <dl class="lt-game-detail-card__facts">
+              <div><dt>Next draw</dt><dd>Wednesday, 7:00 PM</dd></div>
+              <div><dt>Entry price</dt><dd>Rs 20</dd></div>
+              <div><dt>Draws</dt><dd>Wednesday &amp; Saturday</dd></div>
+            </dl>
+            <div class="lt-game-detail-card__actions lt-button-group">
+              <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill" data-demo-action="Hot Picks · Play Hot Picks"><span class="lt-button__label">Play Hot Picks</span></a>
+              <a href="#demo-action" class="lt-button lt-button--outline lt-button--medium lt-button--pill" data-demo-action="Hot Picks · Game details"><span class="lt-button__label">Game details</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="featured" class="lt-game-shelf lt-game-shelf--featured" aria-labelledby="featured-heading" lang="en">
+      <header class="lt-game-shelf__feature-header">
+        <h2 id="featured-heading" class="lt-game-shelf__heading">Instant Win Games</h2>
+        <div class="lt-game-shelf__feature-intro">
+          <p class="lt-game-shelf__intro">With prizes that never run out and a huge variety of games, there’s an Instant Win Game for everyone!</p>
+          <a href="#instant-catalog" class="lt-button lt-button--link lt-button--medium lt-game-shelf__feature-link"><span class="lt-button__label">View all Instant Win Games</span><img class="lt-button__icon" src="../../icons/arrow-right.svg" width="16" height="16" alt=""></a>
+        </div>
+      </header>
+      <div class="lt-game-shelf__feature-layout">
+        <div id="feature-carousel" class="lt-game-shelf__feature-carousel" data-lt-shelf-carousel data-shelf-index="2" aria-label="Featured games">
+          <div class="lt-game-shelf__feature-panel">
+            <article class="lt-game-shelf__feature-slide" data-shelf-slide data-shelf-label="Super Pud Shot · 1" hidden>
+              <div class="lt-game-shelf__feature-copy">
+                <h3 class="lt-game-shelf__feature-title">Super Pud Shot</h3>
+                <p>A festive shootout with a £75,000 top prize!</p>
+                <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse lt-game-shelf__feature-action" data-demo-action="Super Pud Shot · Play · 1"><span class="lt-button__label">£2.00 Play</span></a>
+              </div>
+              <img class="lt-game-shelf__feature-poster" src="../../assets/game-shelf/super-pud-shot.png" width="384" height="240" alt="">
+            </article>
+            <article class="lt-game-shelf__feature-slide" data-shelf-slide data-shelf-label="Super Pud Shot · 2">
+              <div class="lt-game-shelf__feature-copy">
+                <h3 class="lt-game-shelf__feature-title">Super Pud Shot</h3>
+                <p>A festive shootout with a £75,000 top prize!</p>
+                <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse lt-game-shelf__feature-action" data-demo-action="Super Pud Shot · Play · 2"><span class="lt-button__label">£2.00 Play</span></a>
+              </div>
+              <img class="lt-game-shelf__feature-poster" src="../../assets/game-shelf/super-pud-shot.png" width="384" height="240" alt="">
+            </article>
+            <article class="lt-game-shelf__feature-slide" data-shelf-slide data-shelf-label="Super Pud Shot · 3" hidden>
+              <div class="lt-game-shelf__feature-copy">
+                <h3 class="lt-game-shelf__feature-title">Super Pud Shot</h3>
+                <p>A festive shootout with a £75,000 top prize!</p>
+                <a href="#demo-action" class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-game-shelf__inverse lt-game-shelf__feature-action" data-demo-action="Super Pud Shot · Play · 3"><span class="lt-button__label">£2.00 Play</span></a>
+              </div>
+              <img class="lt-game-shelf__feature-poster" src="../../assets/game-shelf/super-pud-shot.png" width="384" height="240" alt="">
+            </article>
+            <div class="lt-game-shelf__dots" data-shelf-carousel-controls aria-label="Choose a featured game">
+              <button type="button" class="lt-game-shelf__dot" data-shelf-to="1" aria-label="Featured game 1"></button>
+              <button type="button" class="lt-game-shelf__dot" data-shelf-to="2" aria-label="Featured game 2" aria-current="true"></button>
+              <button type="button" class="lt-game-shelf__dot" data-shelf-to="3" aria-label="Featured game 3"></button>
+            </div>
+          </div>
+          <div class="lt-game-shelf__feature-controls" data-shelf-carousel-controls>
+            <button type="button" class="lt-button lt-button--icon lt-button--circle lt-game-shelf__round"
+              data-shelf-toggle data-resume-label="Resume carousel" aria-labelledby="feature-toggle-text" aria-pressed="false">
+              <img class="lt-button__icon" src="../../assets/game-shelf/pause.svg" width="20" height="20" alt="">
+            </button>
+            <span id="feature-toggle-text" data-shelf-toggle-label>Pause carousel</span>
+            <button type="button" class="lt-button lt-button--icon lt-button--circle lt-game-shelf__round" data-shelf-step="-1" aria-label="Previous featured game"><img class="lt-button__icon" src="../../icons/chevron-left.svg" width="20" height="20" alt=""></button>
+            <button type="button" class="lt-button lt-button--icon lt-button--circle lt-game-shelf__round" data-shelf-step="1" aria-label="Next featured game"><img class="lt-button__icon" src="../../icons/chevron-right.svg" width="20" height="20" alt=""></button>
+          </div>
+          <p class="lt-visually-hidden" data-shelf-carousel-status role="status"></p>
+        </div>
+        <section class="lt-game-shelf__categories" aria-labelledby="feature-categories">
+          <h3 id="feature-categories" class="lt-game-shelf__categories-title">Game categories</h3>
+          <div class="lt-game-shelf__category-grid">
+            <a class="lt-game-shelf__category" href="#demo-action" data-demo-action="Draw and Bingo"><img src="../../assets/game-shelf/draw-and-bingo.png" width="112" height="70" alt=""><span>Draw and Bingo</span></a>
+            <a class="lt-game-shelf__category" href="#demo-action" data-demo-action="Word"><img src="../../assets/game-shelf/word.png" width="112" height="70" alt=""><span>Word</span></a>
+            <a class="lt-game-shelf__category" href="#demo-action" data-demo-action="Casual Play"><img src="../../assets/game-shelf/casual-play.png" width="112" height="70" alt=""><span>Casual Play</span></a>
+            <a class="lt-game-shelf__category" href="#demo-action" data-demo-action="Scratch and Reveal"><img src="../../assets/game-shelf/scratch-and-reveal.png" width="112" height="70" alt=""><span>Scratch and Reveal</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

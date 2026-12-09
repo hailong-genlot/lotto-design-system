@@ -1,0 +1,16 @@
+.draw-specimens-page { background: var(--lt-color-surface-default); }
+
+.draw-specimens {
+  max-inline-size: calc(1200px + 2 * var(--lt-space-32));
+  padding-inline: var(--lt-space-16);
+}
+
+.draw-specimens__nav { display: flex; flex-wrap: wrap; gap: var(--lt-space-08) var(--lt-space-16); }
+.draw-specimens__nav a { color: var(--lt-color-action-primary-default); }
+.draw-specimen { margin-block-start: var(--lt-space-48); }
+.draw-specimen > h2 { margin: 0 0 var(--lt-space-16); font: var(--lt-font-heading-h6); }
+.draw-specimen__options { margin-block: 0 var(--lt-space-16); }
+
+@media (min-width: 768px) {
+  .draw-specimens { padding-inline: var(--lt-space-32); }
+}

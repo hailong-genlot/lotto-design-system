@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero · iLottery</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../base-components/buttons.css">
+  <link rel="stylesheet" href="../../base-components/display.css">
+  <link rel="stylesheet" href="../example-layout.css">
+  <link rel="stylesheet" href="../jackpot-countdown/jackpot-countdown.css">
+  <link rel="stylesheet" href="./hero.css">
+  <script src="../../base-components/buttons.js" defer></script>
+  <script src="../../base-components/display.js" defer></script>
+  <script src="../jackpot-countdown/jackpot-countdown.js" defer></script>
+  <script src="./hero.js" defer></script>
+</head>
+<body class="lt-business-example">
+  <header class="lt-example-header">
+    <a href="../../index.html">Component checks</a><h1>Hero</h1>
+    <p><a href="#home-hero">Home Hero</a> · <a href="#game-hero">Game Hero</a></p>
+  </header>
+  <main class="lt-example-list">
+    <section class="lt-home-hero" id="home-hero" aria-label="Home Hero" aria-roledescription="carousel" data-lt-carousel data-lt-home-hero data-autoplay-ms="8000">
+      <div class="lt-home-hero__slide" data-carousel-slide>
+        <picture class="lt-home-hero__art">
+          <img src="../../assets/hero/celebration.png" width="1672" height="941" alt="">
+        </picture>
+        <h2 class="lt-home-hero__heading">Where excitement meets opportunity - and dreams take flight.</h2>
+        <a class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-home-hero__cta" href="#game-hero"><span class="lt-button__label">Play now</span></a>
+      </div>
+      <picture class="lt-home-hero__arc">
+        <source media="(min-width: 1440px)" srcset="../../assets/hero/curve-1440.svg" width="1440" height="138">
+        <source media="(min-width: 1024px)" srcset="../../assets/hero/curve-1024.svg" width="1024" height="114">
+        <source media="(min-width: 768px)" srcset="../../assets/hero/curve-768.svg" width="768" height="96">
+        <img src="../../assets/hero/curve-375.svg" width="375" height="74" alt="">
+      </picture>
+      <div class="lt-home-hero__navigation" data-carousel-controls>
+        <div class="lt-home-hero__controls">
+          <button type="button" class="lt-button lt-button--icon lt-button--plain lt-button--circle" aria-label="Previous slide" data-slide-step="-1">
+            <img src="../../assets/hero/previous.svg" width="44" height="44" alt="">
+          </button>
+          <button type="button" class="lt-button lt-button--icon lt-button--plain lt-button--circle" aria-label="Next slide" data-slide-step="1">
+            <img src="../../assets/hero/next.svg" width="44" height="44" alt="">
+          </button>
+          <button type="button" class="lt-button lt-button--icon lt-button--plain lt-button--circle" aria-label="Pause autoplay" data-hero-autoplay hidden>
+            <img src="../../assets/hero/pause.svg" width="44" height="44" alt="">
+          </button>
+        </div>
+        <div class="lt-home-hero__indicators" aria-label="Choose a slide">
+          <button type="button" class="lt-carousel__dot" data-slide-to="1" aria-label="Slide 1" aria-current="true"></button>
+          <button type="button" class="lt-carousel__dot" data-slide-to="2" aria-label="Slide 2"></button>
+          <button type="button" class="lt-carousel__dot" data-slide-to="3" aria-label="Slide 3"></button>
+        </div>
+      </div>
+      <p class="lt-carousel__status" role="status" data-carousel-status lang="zh-CN"></p>
+    </section>
+
+    <section class="lt-game-hero" id="game-hero" aria-label="Hotpicks Game Hero">
+      <picture class="lt-game-hero__art"><img src="../../assets/hero/game-artwork.png" width="1831" height="859" alt=""></picture>
+      <div class="lt-game-hero__inner">
+        <div class="lt-game-hero__intro">
+          <a href="../game-shelf/example.html" class="lt-game-hero__back">
+            <img src="../../assets/hero/back.svg" width="24" height="24" alt="">All games
+          </a>
+          <h2>Play</h2>
+          <picture class="lt-game-hero__logo">
+            <source media="(min-width: 1440px)" srcset="../../assets/hero/hotpicks-1440.svg" width="167" height="148">
+            <source media="(min-width: 1024px)" srcset="../../assets/hero/hotpicks-1024.svg" width="153" height="136">
+            <source media="(min-width: 768px)" srcset="../../assets/hero/hotpicks-768.svg" width="137" height="122">
+            <img src="../../assets/hero/hotpicks-375.svg" width="132" height="117" alt="Hotpicks">
+          </picture>
+          <div class="lt-button-group lt-game-hero__actions">
+            <a class="lt-button lt-button--outline lt-button--medium lt-button--pill" href="../draw-results/example.html"><span class="lt-button__label">Results</span></a>
+            <a class="lt-button lt-button--outline lt-button--medium lt-button--pill" href="../guidance/example.html#how-to-play"><span class="lt-button__label">About</span></a>
+          </div>
+        </div>
+        <div class="lt-game-hero__jackpot">
+          <article class="lt-jackpot" data-lt-countdown aria-labelledby="game-jackpot-title">
+            <p class="lt-jackpot__cutoff"><span>Sales close at <time datetime="19:00">19:00</time></span></p>
+            <div class="lt-jackpot__prize">
+              <h3 id="game-jackpot-title">This week’s jackpot</h3><p class="lt-jackpot__amount">Rs 42M</p>
+            </div>
+            <hr class="lt-jackpot__rule">
+            <div class="lt-jackpot__timer">
+              <h4>Sales close in</h4>
+              <dl class="lt-jackpot__units">
+                <div class="lt-jackpot__unit"><dt>Hrs</dt><dd data-countdown-unit="hours">53</dd></div>
+                <div class="lt-jackpot__unit"><dt>Mins</dt><dd data-countdown-unit="minutes">34</dd></div>
+                <div class="lt-jackpot__unit"><dt>Secs</dt><dd data-countdown-unit="seconds">09</dd></div>
+              </dl>
+            </div>
+            <dl class="lt-jackpot__next"><dt>Next draw</dt><dd>Wed, 9 September</dd></dl>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const homeHero = document.getElementById("home-hero");
+    const firstSlide = homeHero.querySelector("[data-carousel-slide]");
+    for (let index = 1; index < 3; index++) {
+      const slide = firstSlide.cloneNode(true);
+      slide.hidden = true;
+      homeHero.insertBefore(slide, homeHero.querySelector(".lt-home-hero__arc"));
+    }
+
+    document.querySelector("#game-hero [data-lt-countdown]").dataset.countdownEnd =
+      new Date(Date.now() + (53 * 3600 + 34 * 60 + 9) * 1000).toISOString();
+  </script>
+</body>
+</html>

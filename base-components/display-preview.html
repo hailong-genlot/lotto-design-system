@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iLottery 数据展示</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./buttons.css">
+  <link rel="stylesheet" href="./forms.css">
+  <link rel="stylesheet" href="./display.css">
+  <link rel="stylesheet" href="../preview.css">
+  <script src="./buttons.js" defer></script>
+  <script src="./display.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    .display-main { max-inline-size: 78rem; }
+    .display-main h1, .display-main h2, .display-main h3 { margin: 0 0 var(--lt-space-16); }
+    .display-main h2 { font: var(--lt-font-heading-h6); }
+    .display-main h3 { font: var(--lt-font-body-default-emphasis); }
+    .display-main section { margin-block-start: var(--lt-space-40); }
+    .display-nav, .display-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lt-space-08) var(--lt-space-16); }
+    .display-nav a { color: var(--lt-color-action-primary-default); font: var(--lt-font-body-small); }
+    .display-actions { margin-block: var(--lt-space-12); }
+    .display-actions .lt-choice { inline-size: auto; }
+    .display-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--lt-space-16); align-items: start; }
+    .display-grid--rows { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 62rem) {
+      .display-grid--rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .display-grid--rows .display-panel { padding: var(--lt-space-12); }
+    }
+    .display-panel { padding: var(--lt-space-16); min-inline-size: 0; border: 1px solid var(--lt-color-border-muted); border-radius: var(--lt-radius-08); background: var(--lt-color-surface-default); }
+    .display-panel table { width: 100%; border-collapse: collapse; font: var(--lt-font-body-small); }
+    .display-panel :is(th, td) { padding: var(--lt-space-08) var(--lt-space-04); text-align: start; }
+    .display-panel thead th { background: var(--lt-color-surface-muted); }
+    .display-panel tbody tr + tr { border-top: 1px solid var(--lt-color-border-muted); }
+    .display-note { color: var(--lt-color-text-secondary); font: var(--lt-font-body-small); }
+    #tag-actions, #list-examples { margin-block-start: var(--lt-space-16); }
+    .display-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lt-space-12); }
+    .display-portrait { display: grid; gap: var(--lt-space-04); justify-items: center; }
+    .display-result { display: block; margin-block-start: var(--lt-space-08); color: var(--lt-color-text-secondary); font: var(--lt-font-body-small); }
+  </style>
+</head>
+<body class="preview-home">
+  <main class="preview-home__main display-main">
+    <a class="preview-back" href="../index.html"><img src="../icons/chevron-left.svg" width="16" height="16" alt="">检查首页</a>
+    <h1>数据展示</h1>
+    <nav class="display-nav" aria-label="数据展示组件">
+      <a href="#tags">标签</a><a href="#avatars">头像</a><a href="#list-items">列表项</a>
+      <a href="#accordion">折叠面板</a><a href="#carousel">轮播图</a>
+    </nav>
+
+    <section id="tags" aria-labelledby="tags-heading">
+      <h2 id="tags-heading">标签</h2>
+      <div class="display-grid">
+        <div class="display-panel">
+          <table aria-label="标签语义和外观">
+            <thead><tr><th scope="col">语义</th><th scope="col">浅色填充</th><th scope="col">描边</th></tr></thead>
+            <tbody id="tag-variants"></tbody>
+          </table>
+        </div>
+        <div class="display-panel">
+          <h3>可关闭标签</h3>
+          <div class="display-row" id="dismissible-tags" tabindex="-1"></div>
+          <div id="tag-actions"><button type="button" class="lt-button lt-button--outline" id="restore-tags"><span class="lt-button__label">恢复标签</span></button></div>
+          <output class="display-result" id="tag-result" role="status"></output>
+        </div>
+      </div>
+    </section>
+
+    <section id="avatars" aria-labelledby="avatars-heading">
+      <h2 id="avatars-heading">头像</h2>
+      <div class="display-grid" id="avatar-variants"></div>
+      <div class="display-actions"><label class="lt-choice lt-choice--checkbox">
+        <input type="checkbox" id="show-portrait" checked>
+        <span class="lt-choice__mark" aria-hidden="true"><img src="../icons/check.svg" data-mark="check" width="14" height="14" alt=""></span>
+        <span>显示默认头像</span>
+      </label></div>
+      <div class="display-panel">
+        <h3>默认头像</h3>
+        <div class="display-row" id="default-portraits"></div>
+      </div>
+    </section>
+
+    <section id="list-items" aria-labelledby="lists-heading">
+      <h2 id="lists-heading">列表项</h2>
+      <div class="display-grid display-grid--rows" id="list-variants"></div>
+      <div class="display-grid display-grid--rows" id="list-examples"></div>
+      <output class="display-result" id="list-result" role="status"></output>
+    </section>
+
+    <section id="accordion" aria-labelledby="accordion-heading">
+      <h2 id="accordion-heading">折叠面板</h2>
+      <div class="display-grid display-grid--rows" id="accordion-examples"></div>
+    </section>
+
+    <section id="carousel" aria-labelledby="carousel-heading">
+      <h2 id="carousel-heading">轮播图</h2>
+      <p class="display-note">XL 1440 px · 轮播尺寸 1200 × 360 px</p>
+      <div class="display-actions" id="carousel-options"></div>
+      <div class="lt-carousel" id="carousel-demo" data-lt-carousel role="region" aria-label="轮播示例">
+        <div class="lt-carousel__media" data-carousel-slide role="group" aria-label="第 1 张，共 3 张"><span class="lt-carousel__caption">Image</span></div>
+        <div class="lt-carousel__media" data-carousel-slide role="group" aria-label="第 2 张，共 3 张" hidden><span class="lt-carousel__caption">Image</span></div>
+        <div class="lt-carousel__media" data-carousel-slide role="group" aria-label="第 3 张，共 3 张" hidden><span class="lt-carousel__caption">Image</span></div>
+        <div class="lt-carousel__arrows" data-carousel-controls>
+          <button type="button" class="lt-button lt-button--icon lt-button--circle lt-button--large" data-slide-step="-1" aria-label="上一张"><img class="lt-button__icon" src="../icons/chevron-left.svg" width="20" height="20" alt=""></button>
+          <button type="button" class="lt-button lt-button--icon lt-button--circle lt-button--large" data-slide-step="1" aria-label="下一张"><img class="lt-button__icon" src="../icons/chevron-right.svg" width="20" height="20" alt=""></button>
+        </div>
+        <div class="lt-carousel__indicators" data-carousel-controls role="group" aria-label="选择轮播项">
+          <button type="button" class="lt-carousel__dot" data-slide-to="1" aria-label="第 1 张" aria-current="true"></button>
+          <button type="button" class="lt-carousel__dot" data-slide-to="2" aria-label="第 2 张"></button>
+          <button type="button" class="lt-carousel__dot" data-slide-to="3" aria-label="第 3 张"></button>
+        </div>
+        <div class="lt-carousel__loading" data-carousel-loading hidden><img src="../icons/loader.svg" width="24" height="24" alt=""><span lang="en">Loading…</span></div>
+        <span class="lt-carousel__status" role="status" data-carousel-status></span>
+      </div>
+    </section>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const image = (name, size, klass = "") => `<img class="${klass}" src="../icons/${name}.svg" width="${size}" height="${size}" alt="">`;
+    const panel = (title, content) => `<div class="display-panel"><h3>${title}</h3>${content}</div>`;
+    const tones = [["neutral", "中性", "Neutral"], ["primary", "主要", "Primary"], ["success", "成功", "Success"],
+      ["warning", "警告", "Warning"], ["danger", "危险", "Danger"], ["info", "信息", "Info"]];
+    function tag(tone, text, outlined = false, dismissible = false) {
+      return `<span class="lt-tag lt-tag--${tone}${outlined ? " lt-tag--outline" : ""}"><span lang="en">${text}</span>${dismissible ?
+        `<button class="lt-tag__remove" type="button" data-tag-remove aria-label="移除 ${text}">${image("close", 12)}</button>` : ""}</span>`;
+    }
+    $("tag-variants").innerHTML = tones.map(([tone, name, text]) => `<tr><th scope="row">${name}</th><td>${tag(tone, text)}</td><td>${tag(tone, text, true)}</td></tr>`).join("");
+    $("dismissible-tags").innerHTML = tag("primary", "Primary", false, true) + tag("success", "Success", true, true);
+    $("dismissible-tags").addEventListener("lt:tag-dismiss", ({target}) => { $("tag-result").textContent = `已移除 ${target.textContent.trim()}`; });
+    $("restore-tags").addEventListener("click", () => {
+      $("dismissible-tags").querySelectorAll(".lt-tag").forEach(node => { node.hidden = false; });
+      $("tag-result").textContent = "标签已恢复。";
+    });
+
+    const avatarSizes = [["small", "小号 · 32 px", 16], ["medium", "中号 · 40 px", 20], ["large", "大号 · 56 px", 24]];
+    function avatar(type, size, shape, iconSize, portrait = "short-hair") {
+      const content = {
+        initial: "A",
+        icon: image("profile", iconSize, "lt-avatar__icon"),
+        image: `<img class="lt-avatar__image" src="../assets/avatars/${portrait}.png" alt="">`
+      }[type];
+      return `<span class="lt-avatar lt-avatar--${size} lt-avatar--${shape} lt-avatar--${type}" role="img" aria-label="头像">${content}</span>`;
+    }
+    $("avatar-variants").innerHTML = [["initial", "首字母"], ["icon", "图标"], ["image", "图片"]].map(([type, label]) => panel(label, `<table aria-label="${label}头像尺寸和形状">
+      <thead><tr><th scope="col">尺寸</th><th scope="col">圆形</th><th scope="col">方形</th></tr></thead>
+      <tbody>${avatarSizes.map(([size, name, iconSize]) => `<tr><th scope="row">${name}</th><td>${avatar(type, size, "circle", iconSize)}</td><td>${avatar(type, size, "square", iconSize)}</td></tr>`).join("")}</tbody>
+    </table>`)).join("");
+    $("default-portraits").innerHTML = [["short-hair", "短发"], ["curly-hair", "卷发"], ["bun", "丸子头"]].map(([key, label]) =>
+      `<div class="display-portrait">${avatar("image", "large", "circle", 24, key)}<span class="display-note">${label}</span></div>`).join("");
+    $("show-portrait").addEventListener("change", ({target}) => {
+      $("default-portraits").querySelectorAll("img").forEach(node => { node.hidden = !target.checked; });
+    });
+
+    function listItem(detailed, disabled, title = "List item title") {
+      return `<button type="button" class="lt-list-item${detailed ? " lt-list-item--detailed" : ""}" ${disabled ? "disabled" : ""} lang="en">
+        <span class="lt-list-item__leading">${image("info", 20)}</span><span class="lt-list-item__content">
+          <span class="lt-list-item__heading"><span class="lt-list-item__title">${title}</span><span class="lt-list-item__meta">Today</span></span>
+          ${detailed ? '<span class="lt-list-item__description">Supporting information for this list item.</span>' : ""}
+        </span>${image("chevron-right", 16, "lt-list-item__trailing")}
+      </button>`;
+    }
+    const skeleton = `<li aria-hidden="true">
+      <div class="lt-list-item lt-list-item--skeleton"><span class="lt-list-item__leading"></span><span class="lt-list-item__content">
+        <span class="lt-list-item__heading"><span class="lt-list-item__bone lt-list-item__bone--title"></span><span class="lt-list-item__bone lt-list-item__bone--meta"></span></span>
+        <span class="lt-list-item__description"><span class="lt-list-item__bone lt-list-item__bone--description"></span></span>
+      </span></div></li>`;
+    $("list-variants").innerHTML = [false, true].map(detailed =>
+      [false, true].map(disabled => panel(`${detailed ? "详细" : "紧凑"} · ${disabled ? "禁用" : "默认"}`, listItem(detailed, disabled))).join("")).join("");
+    $("list-examples").innerHTML = panel("默认列表", `<ul class="lt-data-list">${[1, 2, 3].map(i => `<li>${listItem(true, false, `List item ${i}`)}</li>`).join("")}</ul>`) +
+      panel("加载中", `<ul class="lt-data-list" aria-busy="true" aria-label="列表加载中">${skeleton.repeat(3)}</ul>`);
+    $("list-items").addEventListener("click", event => {
+      const row = event.target.closest("button.lt-list-item:not(:disabled)");
+      if (row) $("list-result").textContent = `已打开 ${row.querySelector(".lt-list-item__title").textContent}`;
+    });
+
+    $("accordion-examples").innerHTML = [false, true].map(open => panel(open ? "展开" : "折叠", `
+      <details class="lt-accordion" ${open ? "open" : ""} lang="en">
+        <summary class="lt-accordion__summary">Section 1${image("chevron-down", 20, "lt-accordion__collapsed")}${image("chevron-up", 20, "lt-accordion__expanded")}</summary>
+        <div class="lt-accordion__body"><h4>Section content</h4><p>Add supporting content for this section.</p></div>
+      </details>`)).join("");
+
+    $("carousel-options").innerHTML = [["controls", "显示切换控件", true], ["caption", "显示图片占位文字", true], ["loading", "加载中", false]].map(([key, label, checked]) =>
+      `<label class="lt-choice lt-choice--checkbox"><input type="checkbox" data-option="${key}" ${checked ? "checked" : ""}>
+        <span class="lt-choice__mark" aria-hidden="true"><img src="../icons/check.svg" data-mark="check" width="14" height="14" alt=""></span><span>${label}</span></label>`).join("");
+    $("carousel-options").addEventListener("change", ({target}) => {
+      const carousel = $("carousel-demo");
+      if (target.dataset.option === "loading") window.ltDisplay.setCarouselLoading(carousel, target.checked);
+      else carousel.dataset[target.dataset.option] = String(target.checked);
+    });
+  </script>
+</body>
+</html>

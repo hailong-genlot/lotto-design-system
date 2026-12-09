@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iLottery 表单</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./buttons.css">
+  <link rel="stylesheet" href="./forms.css">
+  <link rel="stylesheet" href="../preview.css">
+  <script src="./buttons.js" defer></script>
+  <script src="./forms.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--lt-color-text-primary); background: var(--lt-color-surface-page); font: var(--lt-font-body-default); }
+    main { max-inline-size: 90rem; margin-inline: auto; padding: var(--lt-space-24); }
+    h1 { margin: 0 0 var(--lt-space-16); font: var(--lt-font-heading-h4); }
+    h2 { margin: 0 0 var(--lt-space-16); font: var(--lt-font-heading-h6); }
+    h3 { margin: var(--lt-space-24) 0 var(--lt-space-12); font: var(--lt-font-body-default-emphasis); }
+    nav, .actions { display: flex; flex-wrap: wrap; gap: var(--lt-space-08) var(--lt-space-16); }
+    nav a { color: var(--lt-color-action-primary-default); font: var(--lt-font-body-small); }
+    section { margin-block-start: var(--lt-space-40); }
+    .surface { padding: var(--lt-space-16); border: 1px solid var(--lt-color-border-muted); border-radius: var(--lt-radius-08); background: var(--lt-color-surface-default); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 354px), 1fr)); gap: var(--lt-space-12); align-items: start; }
+    .compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
+    .specimen { display: grid; gap: var(--lt-space-12); align-content: start; }
+    .caption { margin: 0; color: var(--lt-color-text-secondary); font: var(--lt-font-body-caption-emphasis); }
+    #live-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lt-space-16); }
+    #live-fields { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--lt-space-16); }
+    #live-fields fieldset { margin: 0; padding: 0; border: 0; }
+    #result { overflow-wrap: anywhere; color: var(--lt-color-text-secondary); font: var(--lt-font-body-small); }
+    .date-samples { display: flex; flex-wrap: wrap; gap: var(--lt-space-12); }
+    .date-samples > div { display: grid; gap: var(--lt-space-08); justify-items: center; }
+    .date-samples .lt-calendar__day { inline-size: 36px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="preview-back" href="../index.html"><img src="../icons/chevron-left.svg" width="16" height="16" alt="">检查首页</a>
+    <h1>表单</h1>
+    <nav aria-label="表单组件">
+      <a href="#inputs">输入框</a><a href="#textarea">多行输入框</a><a href="#selects">选择器</a>
+      <a href="#search">搜索框</a><a href="#radio">单选框</a><a href="#checkbox">复选框</a>
+      <a href="#switch">开关</a><a href="#dates">日期选择器</a>
+    </nav>
+    <section aria-labelledby="live-heading">
+      <h2 id="live-heading">交互表单</h2>
+      <form class="surface" id="live-form">
+        <div id="live-fields"></div>
+        <div class="actions">
+          <button type="submit" class="lt-button lt-button--solid"><span class="lt-button__label">查看表单值</span></button>
+          <button type="reset" class="lt-button lt-button--outline"><span class="lt-button__label">重置</span></button>
+        </div>
+        <output id="result" role="status">选择日期后，点击 Apply 确认。</output>
+      </form>
+    </section>
+    <div id="specimens"></div>
+  </main>
+  <script>
+    const states = { default: "默认", hover: "悬停", focus: "聚焦", error: "错误", disabled: "禁用",
+      readonly: "只读", loading: "加载中", open: "展开" };
+    const types = { text: "文本", password: "密码", email: "邮箱", number: "数字" };
+    const english = { text: "Text input", password: "Password", email: "Email", number: "Number", textarea: "Multiline" };
+    let serial = 0;
+    const asset = (name, size, extra = "") => `<img class="lt-field__icon ${extra}" src="../icons/${name}.svg" width="${size}" height="${size}" alt="">`;
+    const preview = state => state === "hover" || state === "focus" ? `data-preview-state="${state}"` : "";
+    const errorLine = (id, message, hidden = false) => `<p id="${id}-error" class="lt-field__error" ${hidden ? 'data-select-error hidden' : ''}>${message}</p>`;
+    const stateAttrs = (id, state, inlineError = true) => ({
+      disabled: "disabled", readonly: "readonly", error: `aria-invalid="true" ${inlineError ? `aria-describedby="${id}-error"` : 'aria-description="Please check this value."'}`
+    }[state] || "");
+    const action = (marker, label, glyph, size, disabled = false, attrs = "") =>
+      `<button class="lt-field__tool" type="button" ${marker} aria-label="${label}" ${attrs} ${disabled ? "disabled" : ""}>${asset(glyph, size)}</button>`;
+
+    function inputMarkup(type, state = "default", { name, label, hint = false, required = false } = {}) {
+      const id = name || `field-${++serial}`;
+      const multiline = type === "textarea";
+      const placeholder = { email: "name@example.com", textarea: "Enter your message…" }[type] || "Enter a value";
+      const disabled = state === "disabled";
+      const readOnly = state === "readonly";
+      const value = readOnly ? ({ email: "readonly@example.com", number: "42" }[type] || "Read-only value") : "";
+      const attrs = `class="lt-field__input" id="${id}" name="${id}" placeholder="${placeholder}" ${stateAttrs(id, state)}
+        ${hint && state !== "error" ? `aria-describedby="${id}-hint"` : ""}
+        ${required ? `required aria-describedby="${id}-error"` : ""}`;
+      const input = multiline ? `<textarea ${attrs}>${value}</textarea>` : `<input type="${type}" ${attrs} value="${value}">`;
+      const reveal = type === "password" ? action("data-password-toggle", "Show password", "eye-off", 20, disabled, 'aria-pressed="false"') : "";
+      const stepper = type === "number" ? `<span class="lt-field__steppers">
+        ${action('data-step="up"', "Increase", "chevron-up", 16, disabled || readOnly)}
+        ${action('data-step="down"', "Decrease", "chevron-down", 16, disabled || readOnly)}</span>` : "";
+      return `<div class="lt-field" data-lt-input>
+        <label class="lt-field__label" for="${id}">${label || english[type]}</label>
+        <div class="lt-field__control${multiline ? " lt-field__control--multiline" : ""}" ${preview(state)}>${input}${reveal}${stepper}</div>
+        ${state === "error" ? errorLine(id, "Please check this value.") : ""}
+        ${required ? `<p class="lt-field__error" id="${id}-error" data-field-error hidden>Please check this value.</p>` : ""}
+        ${hint ? `<p class="lt-field__hint" id="${id}-hint">Helper text</p>` : ""}</div>`;
+    }
+
+    function searchMarkup(state, value = "") {
+      return `<div class="lt-field">
+        <div class="lt-field__control" data-lt-search ${preview(state)} ${state === "loading" ? 'aria-busy="true"' : ""}>
+          ${asset("search", 20)}<input type="search" class="lt-field__input" aria-label="Search" placeholder="Search…"
+            value="${value}" ${stateAttrs("", state, false)}>
+          ${action("data-clear hidden", "Clear search", "close", 18)}${asset("loader", 18, "lt-field__spinner")}
+        </div></div>`;
+    }
+
+    function selectMarkup(mode, state = "default", { name, label, required = false, plain = false, empty = false } = {}) {
+      const id = name || `select-${++serial}`;
+      const multi = mode === "multiple";
+      const defaultValues = multi && state !== "disabled" && !name ? ["1", "2"] : [];
+      const selected = state === "open" && !multi && !empty ? ["2"] : defaultValues;
+      const options = [1, 2, 3, 4].map(value => `<option value="${value}" ${selected.includes(String(value)) ? "selected" : ""}
+        ${value === 4 && name ? "disabled" : ""}>Option ${value}</option>`).join("");
+      return `<div class="lt-field" data-lt-select data-preview-state="${state}" ${plain ? 'data-searchable="false"' : ""}>
+        <label class="lt-field__label" for="${id}">${label || (multi ? "Multiple choice" : "Single choice")}</label>
+        <select id="${id}" name="${id}" ${stateAttrs(id, state)} ${multi ? "multiple" : ""}
+          ${required ? `required aria-describedby="${id}-error"` : ""}>
+          ${multi ? "" : `<option value="" ${selected.length ? "" : "selected"}>Select an option</option>`}
+          ${empty ? "" : options}
+        </select>${state === "error" || required ? errorLine(id, "Select a valid option.", required) : ""}</div>`;
+    }
+
+    function choiceMarkup(type, state, selection, name, label, value = "on") {
+      const checked = selection === "checked" ? "checked" : "";
+      const mixed = selection === "mixed" ? "data-indeterminate" : "";
+      const disabled = state === "disabled" ? "disabled" : "";
+      if (type === "switch") return `<label class="lt-switch" ${preview(state)}>
+        <input type="checkbox" role="switch" name="${name}" aria-label="${label}" ${checked} ${disabled}>
+        <span class="lt-switch__track" aria-hidden="true"></span></label>`;
+      return `<label class="lt-choice lt-choice--${type}" ${preview(state)}>
+        <input type="${type}" name="${name}" value="${value}" ${checked} ${mixed} ${disabled}>
+        <span class="lt-choice__mark" aria-hidden="true">${type === "checkbox" ?
+          '<img data-mark="check" src="../icons/check.svg" width="14" height="14" alt="">' +
+          '<img data-mark="mixed" src="../icons/minus.svg" width="14" height="14" alt="">' : ""}</span>
+        <span>${label}</span></label>`;
+    }
+
+    function dateMarkup(mode, state = "default", { name, label } = {}) {
+      const id = name || `date-${++serial}`;
+      const range = mode === "range";
+      return `<div class="lt-field lt-field--date" data-lt-date data-month="2026-11" data-preview-state="${state}"
+        ${state === "open" ? `data-today="2026-11-12" data-preview-start="2026-11-${range ? "10" : "14"}"${range ? ' data-preview-end="2026-11-16"' : ""}` : ""}>
+        <label class="lt-field__label" for="${id}">${label || (range ? "Date range" : "Date")}</label>
+        <div class="lt-field__anchor"><div class="lt-field__control">
+          <button type="button" id="${id}" class="lt-field__trigger" data-date-trigger ${stateAttrs(id, state)}>
+            <span class="lt-field__value is-empty" data-date-text>DD / MM / YYYY</span>${range ?
+            '<span class="lt-field__separator" aria-hidden="true">–</span><span class="lt-field__value is-empty" data-date-text data-placeholder="End date">End date</span>' : ""}
+            ${asset("calendar", 20)}
+          </button></div></div>
+        <input type="hidden" name="${range ? `${id}-start` : id}" data-date-value ${state === "disabled" ? "disabled" : ""}>
+        ${range ? `<input type="hidden" name="${id}-end" data-date-value ${state === "disabled" ? "disabled" : ""}>` : ""}
+        ${state === "error" ? errorLine(id, "Choose a valid date.") : ""}</div>`;
+    }
+
+    const cards = (items, compact = false) => `<div class="cards${compact ? " compact" : ""}">${items.map(([title, markup, attrs = ""]) =>
+      `<div class="surface specimen" ${attrs}><p class="caption">${title}</p>${markup}</div>`).join("")}</div>`;
+    const specimens = document.getElementById("specimens");
+    function section(id, title, html) {
+      specimens.insertAdjacentHTML("beforeend", `<section id="${id}" aria-labelledby="${id}-heading"><h2 id="${id}-heading">${title}</h2>${html}</section>`);
+    }
+
+    const fieldStates = ["default", "hover", "error", "disabled", "readonly"];
+    section("inputs", "输入框", Object.entries(types).map(([type, title]) => `<h3>${title}</h3>${cards(fieldStates.map(state => [states[state],
+      inputMarkup(type, state), `data-spec="input:${type}:${state}"`]))}`).join("") +
+      `<h3>辅助说明</h3>${cards([["显示辅助说明", inputMarkup("text", "default", { hint: true })]])}`);
+    section("textarea", "多行输入框", cards(fieldStates.map(state => [states[state], inputMarkup("textarea", state), `data-spec="textarea:${state}"`])));
+    const selectStates = ["default", "hover", "open", "error", "disabled"];
+    section("selects", "选择器", ["single", "multiple"].map(mode => `<h3>${mode === "single" ? "单选" : "多选"}</h3>${cards(selectStates.map(state => [states[state],
+      selectMarkup(mode, state), `data-spec="select:${mode}:${state}"`]))}`).join("") +
+      `<h3>下拉菜单</h3>${cards([["普通菜单", selectMarkup("single", "open", { plain: true })],
+        ["可搜索菜单", selectMarkup("single", "open")], ["无结果", selectMarkup("single", "open", { empty: true })]])}`);
+    section("search", "搜索框", cards(["default", "hover", "loading", "error", "disabled"].map(state => [states[state], searchMarkup(state), `data-spec="search:${state}"`])
+      .concat([["可清除", searchMarkup("default", "Option")]])));
+    const choiceStates = ["default", "hover", "focus", "disabled"];
+    for (const [type, title, selections] of [
+      ["radio", "单选框", [["unchecked", "未选中"], ["checked", "已选中"]]],
+      ["checkbox", "复选框", [["unchecked", "未选中"], ["checked", "已选中"], ["mixed", "半选"]]],
+      ["switch", "开关", [["unchecked", "关闭"], ["checked", "开启"]]]
+    ]) {
+      section(type, title, cards(selections.flatMap(([value, label]) => choiceStates.map(state => [
+        `${label} · ${states[state]}`, choiceMarkup(type, state, value, `${type}-${++serial}`,
+          { radio: "Radio option", checkbox: "Checkbox option", switch: "Switch" }[type]), `data-spec="${type}:${value}:${state}"`
+      ])), true));
+    }
+    section("dates", "日期选择器", ["single", "range"].map(mode => `<h3>${mode === "single" ? "单日" : "日期范围"}</h3>${cards(["default", "open", "error", "disabled"].map(state => [states[state],
+      dateMarkup(mode, state), `data-spec="date:${mode}:${state}"`]))}`).join("") + `<h3>日期单元格</h3><div class="surface date-samples">${[
+        ["默认", "default"], ["悬停", "default", 'data-preview-state="hover"'], ["已选中", "selected"],
+        ["范围开始", "selected"], ["范围中间", "middle"], ["范围结束", "selected"],
+        ["今天", "today"], ["禁用", "disabled", "disabled"]
+      ].map(([label, state, attrs = ""]) => `<div><span class="caption">${label}</span><button class="lt-calendar__day" type="button" data-state="${state}" ${attrs}>14</button></div>`).join("")}</div>`);
+
+    const live = document.getElementById("live-form");
+    const result = document.getElementById("result");
+    document.getElementById("live-fields").innerHTML = [
+      inputMarkup("email", "default", { name: "email", label: "电子邮箱", required: true }),
+      selectMarkup("multiple", "default", { name: "options", label: "多选项", required: true }),
+      dateMarkup("range", "default", { name: "period", label: "日期范围" }),
+      `<fieldset class="lt-field"><legend class="lt-field__label">联系偏好</legend>
+        ${choiceMarkup("radio", "default", "checked", "contact", "电子邮件", "email")}
+        ${choiceMarkup("radio", "default", "unchecked", "contact", "站内消息", "inbox")}
+      </fieldset>`,
+      `<div class="lt-field"><span class="lt-field__label">通知</span>${choiceMarkup("switch", "default", "unchecked", "notifications", "通知")}</div>`
+    ].join("");
+    live.addEventListener("submit", event => {
+      event.preventDefault();
+      result.textContent = Array.from(new FormData(live), ([name, value]) => `${name} = ${value}`).join(" · ");
+    });
+    live.addEventListener("reset", () => { result.textContent = "已重置表单。"; });
+  </script>
+</body>
+</html>

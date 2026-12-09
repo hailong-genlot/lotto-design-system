@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout bar · iLottery</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../base-components/buttons.css">
+  <link rel="stylesheet" href="../example-layout.css">
+  <link rel="stylesheet" href="./checkout-bar.css">
+  <script src="../../base-components/buttons.js" defer></script>
+  <script src="./checkout-bar.js" defer></script>
+</head>
+<body class="lt-business-example">
+  <header class="lt-example-header"><a href="../../index.html">Component checks</a><h1>Checkout bar</h1></header>
+  <main class="lt-example-list">
+    <section class="lt-checkout" aria-label="Checkout" data-lt-checkout>
+      <div class="lt-checkout__inner">
+        <dl class="lt-checkout__summary">
+          <div class="lt-checkout__balance"><dt>Wallet balance</dt><dd>Rs 1,315</dd></div>
+          <div class="lt-checkout__total"><dt>Total per draw</dt><dd>Rs 60</dd></div>
+        </dl>
+        <div class="lt-button-group lt-checkout__actions">
+          <button type="button" class="lt-button lt-button--solid lt-button--medium lt-button--pill" data-checkout-action="buy"><span class="lt-button__label">Buy now</span></button>
+          <button type="button" class="lt-button lt-button--outline lt-button--medium lt-button--pill" data-checkout-action="add-to-cart"><span class="lt-button__label">Add to cart</span></button>
+        </div>
+      </div>
+    </section>
+    <p class="lt-example-inset lt-example-status" role="status" id="checkout-feedback">Select a checkout action to check its event.</p>
+  </main>
+  <script>
+    document.addEventListener("lt:checkout-action", event => {
+      document.getElementById("checkout-feedback").textContent = "Checkout action: " + event.detail.action;
+    });
+  </script>
+</body>
+</html>

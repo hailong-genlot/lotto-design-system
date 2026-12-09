@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickets 列表 · iLottery 组件检查</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../base-components/buttons.css">
+  <link rel="stylesheet" href="../../base-components/display.css">
+  <link rel="stylesheet" href="../../preview.css">
+  <link rel="stylesheet" href="../number-ball/number-ball.css">
+  <link rel="stylesheet" href="./tickets-list.css">
+  <script src="../../base-components/buttons.js" defer></script>
+  <script src="./tickets-list.js" defer></script>
+  <style>
+    .tickets-specimens { max-inline-size: calc(1200px + 2 * var(--lt-space-32)); padding-inline: var(--lt-space-16); }
+    .tickets-specimens__title { margin: var(--lt-space-16) 0 var(--lt-space-08); font: var(--lt-font-heading-h6); }
+    @media (min-width: 768px) { .tickets-specimens { padding-inline: var(--lt-space-32); } }
+  </style>
+</head>
+<body class="preview-home">
+  <main class="preview-home__main tickets-specimens">
+    <a class="preview-back" href="../../index.html">返回组件检查</a>
+    <h1>Tickets 列表</h1>
+    <div class="lt-tickets">
+      <section id="collapsed" aria-labelledby="collapsed-heading">
+        <h2 class="tickets-specimens__title" id="collapsed-heading">折叠态</h2>
+        <article class="lt-ticket" lang="en" aria-labelledby="collapsed-ticket-title">
+          <header class="lt-ticket__summary">
+            <div class="lt-ticket__identity">
+              <span class="lt-ticket__brand"><img src="../../assets/tickets-list/hotpicks.svg" width="48" height="43" alt=""></span>
+              <h2 id="collapsed-ticket-title">Hotpicks</h2>
+            </div>
+            <div class="lt-ticket__preview">
+              <ul class="lt-number-balls" role="list" aria-label="First line numbers"><li class="lt-number-ball lt-number-ball--compact">4</li> <li class="lt-number-ball lt-number-ball--compact">9</li> <li class="lt-number-ball lt-number-ball--compact">15</li> <li class="lt-number-ball lt-number-ball--compact">23</li> <li class="lt-number-ball lt-number-ball--compact">38</li> <li class="lt-number-ball lt-number-ball--compact">45</li></ul>
+              <p class="lt-ticket__more">+5 more lines</p>
+            </div>
+            <span class="lt-ticket__divider" aria-hidden="true"></span>
+            <dl class="lt-ticket__meta">
+              <div><dt>Purchase date</dt><dd><time datetime="2024-06-02T19:45">Sun 2 Jun 2024, 19:45</time></dd></div>
+              <div><dt>Total stake</dt><dd class="lt-ticket__stake">Rs 300</dd></div>
+            </dl>
+            <span class="lt-ticket__divider" aria-hidden="true"></span>
+            <div class="lt-ticket__outcome">
+              <span class="lt-tag lt-tag--danger">No win</span>
+              <button type="button" class="lt-button lt-button--icon lt-button--plain lt-ticket__toggle" data-ticket-toggle
+                aria-expanded="false" aria-controls="collapsed-ticket-details" aria-label="Ticket details for HP-2024-0602-7843">
+                <img class="lt-button__icon" src="../../icons/chevron-down.svg" width="20" height="20" alt="">
+              </button>
+            </div>
+          </header>
+          <div class="lt-ticket__detail" id="collapsed-ticket-details" hidden>
+            <section class="lt-ticket-purchase" aria-labelledby="collapsed-ticket-purchase">
+              <h3 id="collapsed-ticket-purchase">Purchase information</h3>
+              <dl class="lt-ticket-purchase__fields">
+                <div class="lt-ticket-purchase__field lt-ticket-purchase__field--id">
+                  <span class="lt-ticket-purchase__icon" aria-hidden="true"><img src="../../icons/lottery-ticket.svg" width="24" height="24" alt=""></span>
+                  <div><dt>Ticket ID</dt><dd>HP-2024-0602-7843</dd></div>
+                </div>
+                <div class="lt-ticket-purchase__field lt-ticket-purchase__field--date">
+                  <span class="lt-ticket-purchase__icon" aria-hidden="true"><img src="../../icons/calendar.svg" width="24" height="24" alt=""></span>
+                  <div><dt>Purchase date</dt><dd><time datetime="2024-06-02T19:45">Sun 2 Jun 2024, 19:45</time></dd></div>
+                </div>
+                <div class="lt-ticket-purchase__field lt-ticket-purchase__field--draw">
+                  <span class="lt-ticket-purchase__icon" aria-hidden="true"><img src="../../icons/calendar.svg" width="24" height="24" alt=""></span>
+                  <div><dt>Draw date</dt><dd><time datetime="2024-06-03">Mon 3 Jun 2024</time></dd></div>
+                </div>
+                <div class="lt-ticket-purchase__field lt-ticket-purchase__field--stake">
+                  <span class="lt-ticket-purchase__icon" aria-hidden="true"><img src="../../icons/amount.svg" width="24" height="24" alt=""></span>
+                  <div><dt>Total stake</dt><dd>Rs 300</dd></div>
+                </div>
+              </dl>
+            </section>
+            <section class="lt-ticket__lines" aria-labelledby="collapsed-ticket-selections">
+              <h3 id="collapsed-ticket-selections">Your selections</h3>
+              <div class="lt-ticket__table" role="table" aria-labelledby="collapsed-ticket-selections">
+                <div class="lt-ticket__table-head" role="row">
+                  <span class="lt-ticket-line__name" role="columnheader">Line</span>
+                  <span class="lt-ticket-line__numbers" role="columnheader">Numbers</span>
+                  <span class="lt-ticket-line__stake" role="columnheader">Stake</span>
+                  <span class="lt-ticket-line__result" role="columnheader">Result</span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 1</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">4</li> <li class="lt-number-ball lt-number-ball--compact">9</li> <li class="lt-number-ball lt-number-ball--compact">15</li> <li class="lt-number-ball lt-number-ball--compact">23</li> <li class="lt-number-ball lt-number-ball--compact">38</li> <li class="lt-number-ball lt-number-ball--compact">45</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 2</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">7</li> <li class="lt-number-ball lt-number-ball--compact">12</li> <li class="lt-number-ball lt-number-ball--compact">19</li> <li class="lt-number-ball lt-number-ball--compact">26</li> <li class="lt-number-ball lt-number-ball--compact">31</li> <li class="lt-number-ball lt-number-ball--compact">42</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 3</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">1</li> <li class="lt-number-ball lt-number-ball--compact">8</li> <li class="lt-number-ball lt-number-ball--compact">17</li> <li class="lt-number-ball lt-number-ball--compact">24</li> <li class="lt-number-ball lt-number-ball--compact">33</li> <li class="lt-number-ball lt-number-ball--compact">40</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 4</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">6</li> <li class="lt-number-ball lt-number-ball--compact">14</li> <li class="lt-number-ball lt-number-ball--compact">21</li> <li class="lt-number-ball lt-number-ball--compact">27</li> <li class="lt-number-ball lt-number-ball--compact">35</li> <li class="lt-number-ball lt-number-ball--compact">44</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 5</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">3</li> <li class="lt-number-ball lt-number-ball--compact">11</li> <li class="lt-number-ball lt-number-ball--compact">16</li> <li class="lt-number-ball lt-number-ball--compact">28</li> <li class="lt-number-ball lt-number-ball--compact">34</li> <li class="lt-number-ball lt-number-ball--compact">41</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 6</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">5</li> <li class="lt-number-ball lt-number-ball--compact">13</li> <li class="lt-number-ball lt-number-ball--compact">20</li> <li class="lt-number-ball lt-number-ball--compact">29</li> <li class="lt-number-ball lt-number-ball--compact">36</li> <li class="lt-number-ball lt-number-ball--compact">43</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </article>
+      </section>
+      <section id="expanded" aria-labelledby="expanded-heading">
+        <h2 class="tickets-specimens__title" id="expanded-heading">展开态</h2>
+        <article class="lt-ticket" lang="en" aria-labelledby="expanded-ticket-title">
+          <header class="lt-ticket__summary">
+            <div class="lt-ticket__identity">
+              <span class="lt-ticket__brand"><img src="../../assets/tickets-list/hotpicks.svg" width="48" height="43" alt=""></span>
+              <h2 id="expanded-ticket-title">Hotpicks</h2>
+            </div>
+            <div class="lt-ticket__preview">
+              <ul class="lt-number-balls" role="list" aria-label="First line numbers"><li class="lt-number-ball lt-number-ball--compact">4</li> <li class="lt-number-ball lt-number-ball--compact">9</li> <li class="lt-number-ball lt-number-ball--compact">15</li> <li class="lt-number-ball lt-number-ball--compact">23</li> <li class="lt-number-ball lt-number-ball--compact">38</li> <li class="lt-number-ball lt-number-ball--compact">45</li></ul>
+              <p class="lt-ticket__more">+5 more lines</p>
+            </div>
+            <span class="lt-ticket__divider" aria-hidden="true"></span>
+            <dl class="lt-ticket__meta">
+              <div><dt>Purchase date</dt><dd><time datetime="2024-06-02T19:45">Sun 2 Jun 2024, 19:45</time></dd></div>
+              <div><dt>Total stake</dt><dd class="lt-ticket__stake">Rs 300</dd></div>
+            </dl>
+            <span class="lt-ticket__divider" aria-hidden="true"></span>
+            <div class="lt-ticket__outcome">
+              <span class="lt-tag lt-tag--danger">No win</span>
+              <button type="button" class="lt-button lt-button--icon lt-button--plain lt-ticket__toggle" data-ticket-toggle
+                aria-expanded="true" aria-controls="expanded-ticket-details" aria-label="Ticket details for HP-2024-0602-7843">
+                <img class="lt-button__icon" src="../../icons/chevron-down.svg" width="20" height="20" alt="">
+              </button>
+            </div>
+          </header>
+          <div class="lt-ticket__detail" id="expanded-ticket-details">
+            <section class="lt-ticket-purchase" aria-labelledby="expanded-ticket-purchase" id="purchase-information">
+              <h3 id="expanded-ticket-purchase">Purchase information</h3>
+              <dl class="lt-ticket-purchase__fields">
+                <div class="lt-ticket-purchase__field lt-ticket-purchase__field--id">
+                  <span class="lt-ticket-purchase__icon" aria-hidden="true"><img src="../../icons/lottery-ticket.svg" width="24" height="24" alt=""></span>
+                  <div><dt>Ticket ID</dt><dd>HP-2024-0602-7843</dd></div>
+                </div>
+                <div class="lt-ticket-purchase__field lt-ticket-purchase__field--date">
+                  <span class="lt-ticket-purchase__icon" aria-hidden="true"><img src="../../icons/calendar.svg" width="24" height="24" alt=""></span>
+                  <div><dt>Purchase date</dt><dd><time datetime="2024-06-02T19:45">Sun 2 Jun 2024, 19:45</time></dd></div>
+                </div>
+                <div class="lt-ticket-purchase__field lt-ticket-purchase__field--draw">
+                  <span class="lt-ticket-purchase__icon" aria-hidden="true"><img src="../../icons/calendar.svg" width="24" height="24" alt=""></span>
+                  <div><dt>Draw date</dt><dd><time datetime="2024-06-03">Mon 3 Jun 2024</time></dd></div>
+                </div>
+                <div class="lt-ticket-purchase__field lt-ticket-purchase__field--stake">
+                  <span class="lt-ticket-purchase__icon" aria-hidden="true"><img src="../../icons/amount.svg" width="24" height="24" alt=""></span>
+                  <div><dt>Total stake</dt><dd>Rs 300</dd></div>
+                </div>
+              </dl>
+            </section>
+            <section class="lt-ticket__lines" aria-labelledby="expanded-ticket-selections" id="selection-lines">
+              <h3 id="expanded-ticket-selections">Your selections</h3>
+              <div class="lt-ticket__table" role="table" aria-labelledby="expanded-ticket-selections">
+                <div class="lt-ticket__table-head" role="row">
+                  <span class="lt-ticket-line__name" role="columnheader">Line</span>
+                  <span class="lt-ticket-line__numbers" role="columnheader">Numbers</span>
+                  <span class="lt-ticket-line__stake" role="columnheader">Stake</span>
+                  <span class="lt-ticket-line__result" role="columnheader">Result</span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 1</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">4</li> <li class="lt-number-ball lt-number-ball--compact">9</li> <li class="lt-number-ball lt-number-ball--compact">15</li> <li class="lt-number-ball lt-number-ball--compact">23</li> <li class="lt-number-ball lt-number-ball--compact">38</li> <li class="lt-number-ball lt-number-ball--compact">45</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 2</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">7</li> <li class="lt-number-ball lt-number-ball--compact">12</li> <li class="lt-number-ball lt-number-ball--compact">19</li> <li class="lt-number-ball lt-number-ball--compact">26</li> <li class="lt-number-ball lt-number-ball--compact">31</li> <li class="lt-number-ball lt-number-ball--compact">42</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 3</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">1</li> <li class="lt-number-ball lt-number-ball--compact">8</li> <li class="lt-number-ball lt-number-ball--compact">17</li> <li class="lt-number-ball lt-number-ball--compact">24</li> <li class="lt-number-ball lt-number-ball--compact">33</li> <li class="lt-number-ball lt-number-ball--compact">40</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 4</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">6</li> <li class="lt-number-ball lt-number-ball--compact">14</li> <li class="lt-number-ball lt-number-ball--compact">21</li> <li class="lt-number-ball lt-number-ball--compact">27</li> <li class="lt-number-ball lt-number-ball--compact">35</li> <li class="lt-number-ball lt-number-ball--compact">44</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 5</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">3</li> <li class="lt-number-ball lt-number-ball--compact">11</li> <li class="lt-number-ball lt-number-ball--compact">16</li> <li class="lt-number-ball lt-number-ball--compact">28</li> <li class="lt-number-ball lt-number-ball--compact">34</li> <li class="lt-number-ball lt-number-ball--compact">41</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+                <div class="lt-ticket-line" role="row">
+                  <span class="lt-ticket-line__name" role="rowheader">Line 6</span>
+                  <div class="lt-ticket-line__numbers" role="cell"><ul class="lt-number-balls" aria-label="Selected numbers" role="list"><li class="lt-number-ball lt-number-ball--compact">5</li> <li class="lt-number-ball lt-number-ball--compact">13</li> <li class="lt-number-ball lt-number-ball--compact">20</li> <li class="lt-number-ball lt-number-ball--compact">29</li> <li class="lt-number-ball lt-number-ball--compact">36</li> <li class="lt-number-ball lt-number-ball--compact">43</li></ul></div>
+                  <span class="lt-ticket-line__stake" role="cell">Rs 50</span>
+                  <span class="lt-ticket-line__result" role="cell"><span class="lt-tag lt-tag--danger">No win</span></span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

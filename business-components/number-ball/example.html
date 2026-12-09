@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>号码球 · iLottery 组件检查</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../preview.css">
+  <link rel="stylesheet" href="./number-ball.css">
+  <script src="./number-ball.js" defer></script>
+  <style>
+    .preview-card dl { margin-block-start: var(--lt-space-16); }
+    .preview-card dd { margin: var(--lt-space-08) 0 0; }
+    .preview-card [data-lt-number-picker] { margin-block-start: var(--lt-space-16); }
+  </style>
+</head>
+<body class="preview-home">
+  <main class="preview-home__main">
+    <a class="preview-back" href="../../index.html">返回组件检查</a>
+    <h1>号码球</h1>
+    <div class="preview-grid">
+      <section class="preview-card" aria-labelledby="standard">
+        <h2 id="standard">44 px</h2>
+        <dl class="lt-number-balls">
+          <div><dt>默认</dt><dd><span class="lt-number-ball">02</span></dd></div>
+          <div><dt>选中</dt><dd><span class="lt-number-ball" data-state="selected">02</span></dd></div>
+          <div><dt>已开奖</dt><dd><span class="lt-number-ball" data-state="drawn">02</span></dd></div>
+          <div><dt>禁用</dt><dd><span class="lt-number-ball" data-state="disabled">02</span></dd></div>
+        </dl>
+      </section>
+      <section class="preview-card" aria-labelledby="compact">
+        <h2 id="compact">32 px</h2>
+        <dl class="lt-number-balls">
+          <div><dt>默认</dt><dd><span class="lt-number-ball lt-number-ball--compact">02</span></dd></div>
+          <div><dt>选中</dt><dd><span class="lt-number-ball lt-number-ball--compact" data-state="selected">02</span></dd></div>
+          <div><dt>已开奖</dt><dd><span class="lt-number-ball lt-number-ball--compact" data-state="drawn">02</span></dd></div>
+          <div><dt>禁用</dt><dd><span class="lt-number-ball lt-number-ball--compact" data-state="disabled">02</span></dd></div>
+        </dl>
+      </section>
+      <section class="preview-card" aria-labelledby="select-title">
+        <h2 id="select-title">试选号码</h2>
+        <div class="lt-number-balls" data-lt-number-picker role="group" aria-labelledby="select-title">
+          <button type="button" class="lt-number-ball" data-number="01" aria-pressed="false">01</button>
+          <button type="button" class="lt-number-ball" data-number="02" aria-pressed="true">02</button>
+          <button type="button" class="lt-number-ball" data-number="03" aria-pressed="false">03</button>
+          <button type="button" class="lt-number-ball" data-number="04" aria-pressed="false" disabled>04</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

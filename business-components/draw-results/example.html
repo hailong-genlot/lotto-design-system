@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开奖结果 · iLottery 组件检查</title>
+  <link rel="stylesheet" href="../../base-components/tokens.css">
+  <link rel="stylesheet" href="../../base-components/buttons.css">
+  <link rel="stylesheet" href="../../base-components/forms.css">
+  <link rel="stylesheet" href="../../base-components/navigation.css">
+  <link rel="stylesheet" href="../../preview.css">
+  <link rel="stylesheet" href="../number-ball/number-ball.css">
+  <link rel="stylesheet" href="./draw-results.css">
+  <link rel="stylesheet" href="./example.css">
+  <script src="../../base-components/buttons.js" defer></script>
+  <script src="../../base-components/forms.js" defer></script>
+  <script src="../../base-components/navigation.js" defer></script>
+  <script src="./draw-results.js" defer></script>
+  <script src="./example.js" defer></script>
+</head>
+<body class="preview-home draw-specimens-page">
+  <main class="preview-home__main draw-specimens">
+    <a class="preview-back" href="../../index.html">返回组件检查</a>
+    <h1>开奖结果</h1>
+    <nav class="draw-specimens__nav" aria-label="组件示例">
+      <a href="#draw-detail">单款游戏开奖</a>
+      <a href="#draw-history">往期开奖</a>
+      <a href="#history-card">历史列表卡片</a>
+      <a href="#draw-summary">最新开奖总览</a>
+      <a href="#powerball">Powerball 开奖卡</a>
+    </nav>
+    <p id="example-status" tabindex="-1" role="status">开奖数据用于示例，游玩与核对链接仅展示操作反馈。</p>
+
+    <section class="draw-specimen" id="draw-detail" aria-labelledby="draw-detail-heading">
+      <h2 id="draw-detail-heading">单款游戏开奖</h2>
+      <article class="lt-draw-detail" data-draw-detail lang="en">
+        <h2 class="lt-draw-detail__title">Latest Loto results</h2>
+        <div class="lt-draw-detail__body">
+          <button class="lt-button lt-button--icon lt-button--circle lt-draw-arrow lt-draw-arrow--previous" type="button" aria-label="Previous draw" data-draw-previous>
+            <img class="lt-button__icon" src="../../icons/arrow-right.svg" width="20" height="20" alt="">
+          </button>
+          <div class="lt-draw-detail__date" aria-live="polite">
+            <time data-draw-date datetime="2026-08-29">Sat, 29 Aug 2026</time>
+            <p class="lt-draw-detail__draw" data-draw-number>Draw 3206</p>
+            <div class="lt-field lt-draw-calendar lt-draw-calendar--day" data-lt-date data-month="2026-08" data-min="2026-07-25" data-max="2026-08-29">
+              <div class="lt-field__anchor">
+                <button class="lt-button lt-button--solid lt-button--medium lt-button--pill lt-button--calendar-day" type="button" id="draw-calendar-day" data-date-trigger>
+                  <img class="lt-button__icon lt-button__icon--leading" src="../../icons/calendar.svg" width="20" height="20" alt="">
+                  <span class="lt-button__label">Change date</span>
+                  <span data-date-text hidden></span>
+                </button>
+              </div>
+              <input type="hidden" value="2026-08-29" data-date-value>
+            </div>
+          </div>
+          <ul class="lt-number-balls lt-draw-detail__numbers" data-draw-numbers aria-label="Winning numbers" role="list">
+            <li class="lt-number-ball" data-state="drawn">02</li>
+            <li class="lt-number-ball" data-state="drawn">03</li>
+            <li class="lt-number-ball" data-state="drawn">22</li>
+            <li class="lt-number-ball" data-state="drawn">29</li>
+            <li class="lt-number-ball" data-state="drawn">32</li>
+            <li class="lt-number-ball" data-state="drawn">36</li>
+          </ul>
+          <button class="lt-button lt-button--icon lt-button--circle lt-draw-arrow lt-draw-arrow--next" type="button" aria-label="Next draw" data-draw-next disabled>
+            <img class="lt-button__icon" src="../../icons/arrow-right.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+        <output data-draw-status role="status"></output>
+      </article>
+    </section>
+
+    <section class="draw-specimen" id="draw-history" aria-labelledby="draw-history-heading">
+      <h2 id="draw-history-heading">往期开奖归档</h2>
+      <article class="lt-draw-history" data-draw-history data-page-size="5" lang="en">
+        <header class="lt-draw-history__head">
+          <h2 class="lt-draw-history__title">Past draws</h2>
+          <div class="lt-field lt-draw-calendar lt-draw-calendar--range" data-lt-date data-month="2026-08" data-max="2026-08-26">
+            <div class="lt-field__anchor">
+              <button class="lt-button lt-button--outline lt-button--medium lt-button--pill" type="button" id="draw-calendar-range" data-date-trigger>
+                <span class="lt-button__label">Choose date range</span>
+                <img class="lt-button__icon" src="../../icons/chevron-down.svg" width="16" height="16" alt="">
+                <span data-date-text hidden></span><span data-date-text hidden></span>
+              </button>
+            </div>
+            <input type="hidden" data-date-value aria-label="Start date">
+            <input type="hidden" data-date-value aria-label="End date">
+          </div>
+        </header>
+        <fieldset class="lt-tablist lt-tablist--pill lt-draw-filters" aria-label="Filter past draws by game">
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="" data-history-filter checked>All games</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="loto" data-history-filter>Loto</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="loto-plus" data-history-filter>Loto Plus</label>
+          <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="history-game" value="loto-vert" data-history-filter>Loto Vert</label>
+        </fieldset>
+        <button class="lt-button lt-button--link" type="button" data-history-clear hidden><span class="lt-button__label">Clear date range</span></button>
+        <div class="lt-draw-history__months" data-history-list aria-live="polite"></div>
+        <p data-history-empty role="status" hidden>No draws match these filters.</p>
+        <div data-history-pager></div>
+
+        <template data-history-pagination>
+          <nav class="lt-pagination lt-draw-history__pager" aria-label="Past draws pagination" data-lt-pagination>
+            <span class="lt-pagination__summary" data-page-summary data-draw-summary-suffix=" past draws"></span>
+            <div class="lt-pagination__controls">
+              <button class="lt-button lt-button--icon lt-button--circle" type="button" data-page-action="previous" aria-label="Previous page">
+                <img class="lt-button__icon" src="../../icons/chevron-left.svg" width="20" height="20" alt="">
+              </button>
+              <span class="lt-pagination__numbers" data-page-numbers></span>
+              <span class="lt-pagination__label" data-page-label></span>
+              <button class="lt-button lt-button--icon lt-button--circle" type="button" data-page-action="next" aria-label="Next page">
+                <img class="lt-button__icon" src="../../icons/chevron-right.svg" width="20" height="20" alt="">
+              </button>
+            </div>
+          </nav>
+        </template>
+
+        <template data-history-row>
+          <article class="lt-history-card">
+            <header class="lt-history-card__identity">
+              <div class="lt-history-card__brand" aria-hidden="true">
+                <div class="lt-history-crest" data-loto-crest>
+                  <img src="../../assets/draw-results/history-loto-background.svg" alt="">
+                  <img class="lt-history-crest__l" src="../../assets/draw-results/history-loto-l.svg" alt="">
+                  <img class="lt-history-crest__t" src="../../assets/draw-results/history-loto-t.svg" alt="">
+                  <img class="lt-history-crest__first-o" src="../../assets/draw-results/history-loto-o1.svg" alt="">
+                  <img class="lt-history-crest__last-o" src="../../assets/draw-results/history-loto-o2.svg" alt="">
+                </div>
+                <img data-history-logo alt="" hidden>
+              </div>
+              <div class="lt-history-card__date">
+                <h4 class="lt-history-card__game" data-history-game></h4>
+                <time></time>
+              </div>
+            </header>
+            <ul class="lt-number-balls lt-history-card__numbers" aria-label="Winning numbers" role="list" tabindex="0"></ul>
+          </article>
+        </template>
+      </article>
+    </section>
+
+    <section class="draw-specimen" id="history-card" aria-labelledby="history-card-heading">
+      <h2 id="history-card-heading">历史列表卡片</h2>
+      <div data-single-history-card lang="en"></div>
+    </section>
+
+    <section class="draw-specimen" id="draw-summary" aria-labelledby="draw-summary-heading">
+      <h2 id="draw-summary-heading">最新开奖总览</h2>
+      <article class="lt-draw-summary" data-draw-summary lang="en">
+        <header class="lt-draw-summary__overview">
+          <h2 class="lt-draw-summary__title">Latest results</h2>
+          <time data-summary-date datetime="2024-08-23">23 Aug 2024</time>
+        </header>
+        <div class="lt-draw-summary__divider lt-draw-summary__divider--first" aria-hidden="true"></div>
+        <div class="lt-draw-summary__game">
+          <fieldset class="lt-tablist lt-tablist--pill lt-draw-summary__choices" aria-label="Latest results by game">
+            <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="summary-game" value="loto" data-summary-choice checked>Loto</label>
+            <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="summary-game" value="loto-plus" data-summary-choice>Loto Plus</label>
+            <label class="lt-tab lt-draw-choice"><input class="lt-visually-hidden" type="radio" name="summary-game" value="loto-vert" data-summary-choice>Loto Vert</label>
+          </fieldset>
+          <div class="lt-draw-summary__meta" aria-live="polite">
+            <div class="lt-draw-summary__logo">
+              <img src="../../assets/draw-results/loto-results.svg" data-summary-logo alt="Loto">
+            </div>
+            <div class="lt-draw-summary__record">
+              <p data-summary-id>Draw No. 2468</p>
+              <time data-summary-record-date datetime="2024-08-23">23 Aug 2024</time>
+            </div>
+          </div>
+        </div>
+        <ul class="lt-number-balls lt-draw-summary__numbers" data-summary-numbers aria-label="Winning numbers" role="list">
+          <li class="lt-number-ball" data-state="drawn">7</li>
+          <li class="lt-number-ball" data-state="drawn">12</li>
+          <li class="lt-number-ball" data-state="drawn">25</li>
+          <li class="lt-number-ball" data-state="drawn">29</li>
+          <li class="lt-number-ball" data-state="drawn">33</li>
+          <li class="lt-number-ball" data-state="drawn">40</li>
+        </ul>
+        <div class="lt-draw-summary__divider lt-draw-summary__divider--last" aria-hidden="true"></div>
+        <div class="lt-draw-summary__actions">
+          <a class="lt-button lt-button--solid lt-button--medium lt-button--pill" href="#example-status" data-summary-check data-example-action><span class="lt-button__label">Check my numbers</span></a>
+          <a class="lt-button lt-button--link" href="#example-status" data-summary-details data-example-action><span class="lt-button__label">View draw details</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="draw-specimen" id="powerball" aria-labelledby="powerball-heading">
+      <h2 id="powerball-heading">Powerball 开奖卡</h2>
+      <label class="draw-specimen__options"><input type="checkbox" id="powerball-badge-visible" checked> 显示特别号角标</label>
+      <article class="lt-powerball-result" lang="en">
+        <div class="lt-powerball-result__draw">
+          <img class="lt-powerball-result__logo" src="../../assets/draw-results/powerball.png" width="152" height="42" alt="Powerball">
+          <div class="lt-powerball-result__outcome">
+            <p class="lt-powerball-result__label">Last result:</p>
+            <ul class="lt-number-balls lt-powerball-result__numbers" role="list" aria-label="Winning numbers">
+              <li class="lt-number-ball">1</li>
+              <li class="lt-number-ball">4</li>
+              <li class="lt-number-ball">42</li>
+              <li class="lt-number-ball">51</li>
+              <li class="lt-number-ball">68</li>
+              <li class="lt-number-ball lt-powerball-result__bonus">
+                <span class="lt-visually-hidden">Powerball </span>23
+                <picture class="lt-powerball-result__badge" aria-hidden="true">
+                  <source media="(width < 768px)" srcset="../../assets/draw-results/powerball-badge-mobile.svg">
+                  <img src="../../assets/draw-results/powerball-badge.svg" alt="">
+                </picture>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="lt-powerball-result__actions">
+          <p>Are you a winner?</p>
+          <a class="lt-button lt-button--outline lt-button--pill" href="#example-status" data-example-action><span class="lt-button__label">Check results</span></a>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
